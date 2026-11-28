@@ -3,9 +3,14 @@
         <i class="fa-solid fa-bars"></i>
     </button>
 
-    <a href="{{ route('site.home') }}" class="btn btn-outline-primary btn-sm" target="_blank" rel="noopener">
-        <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View website
-    </a>
+    {{-- Leaving for the public website signs the person out completely:
+         the session ends here and sign-out lands on the home page. --}}
+    <form method="POST" action="{{ route('logout') }}" class="m-0">
+        @csrf
+        <button type="submit" class="btn btn-outline-primary btn-sm" title="Signs you out and opens the public website">
+            <i class="fa-solid fa-arrow-up-right-from-square me-2"></i>View website
+        </button>
+    </form>
 
     <div class="ms-auto d-flex align-items-center gap-2">
         @can('quotes.view')

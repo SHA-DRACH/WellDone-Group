@@ -138,6 +138,22 @@ class DivisionVisibilityAndRolesTest extends TestCase
         \Illuminate\Support\Facades\Notification::assertSentTo($md, \App\Notifications\ContactMessageReceived::class);
     }
 
+    public function test_view_website_signs_the_person_out_and_opens_the_site(): void
+    {
+        $md = $this->userWith(Roles::MANAGING_DIRECTOR);
+
+        $html = $this->actingAs($md)->get(route('admin.dashboard'))->assertOk()->getContent();
+
+        // The button is a sign-out form, not a plain link to the website.
+        $this->assertMatchesRegularExpression(
+            '#<form method="POST" action="'.preg_quote(route('logout'), '#').'"[^>]*>\s*<input[^>]+_token[^>]*>\s*<button[^>]*>\s*<i[^>]*></i>View website#',
+            $html
+        );
+
+        $this->post(route('logout'))->assertRedirect('/');
+        $this->assertGuest();
+    }
+
     public function test_only_the_super_administrator_edits_roles(): void
     {
         $this->actingAs($this->userWith(Roles::SYSTEM_ADMIN))
