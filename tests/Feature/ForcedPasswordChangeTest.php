@@ -36,7 +36,10 @@ class ForcedPasswordChangeTest extends TestCase
     {
         $this->actingAs($this->flaggedUser())
             ->get(route('password.change'))
-            ->assertOk();
+            ->assertOk()
+            // The route is PUT: without the spoofed method the browser posts
+            // and the server answers 405 Method Not Allowed.
+            ->assertSee('name="_method" value="PUT"', false);
     }
 
     public function test_a_flagged_account_may_still_sign_out(): void

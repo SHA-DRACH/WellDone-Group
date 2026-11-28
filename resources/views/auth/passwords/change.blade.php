@@ -11,6 +11,7 @@
 
     <form method="POST" action="{{ route('password.change.update') }}" novalidate>
         @csrf
+        @method('PUT')
 
         <x-form.input name="current_password" type="password" label="The password you were given"
                       :required="true" autocomplete="current-password" />
