@@ -23,6 +23,7 @@ import { initAdmin } from './modules/admin';
 import { initEditor } from './modules/editor';
 import { initMisc } from './modules/misc';
 import { initVideo } from './modules/video';
+import { initPasswordToggles } from './modules/password-toggle';
 
 document.addEventListener('DOMContentLoaded', () => {
     AOS.init({
@@ -42,5 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initEditor();
     initMisc();
     initVideo();
+    initPasswordToggles();
     initAssistant();
 });

@@ -1768,3 +1768,41 @@ body {
   .site-header, .site-footer, .floating-actions, .assistant-panel, .admin-sidebar, .admin-topbar { display: none !important; }
   .admin-main { margin-left: 0; }
 }
+
+// Password fields: show/hide "eye" button (resources/js/modules/password-toggle.js)
+.password-field {
+  position: relative;
+
+  .form-control { padding-right: 2.9rem; }
+
+  // Bootstrap's invalid icon also sits on the right; move it clear of the eye.
+  .form-control.is-invalid,
+  .form-control.is-valid {
+    padding-right: 4.6rem;
+    background-position: right 2.75rem center;
+  }
+
+  .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    width: 2.2rem;
+    height: 2.2rem;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: $text-muted;
+    cursor: pointer;
+
+    &:hover { color: $wd-royal-blue; background: rgba($wd-royal-blue, 0.06); }
+    &:focus-visible { outline: 2px solid rgba($wd-royal-blue, 0.5); outline-offset: 1px; }
+  }
+}
+
+// The wrapper sits between the field and its error message; keep the message
+// visible (Bootstrap shows it only to a direct sibling of the invalid field).
+.password-field:has(.is-invalid) ~ .invalid-feedback { display: block; }

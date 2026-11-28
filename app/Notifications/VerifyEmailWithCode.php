@@ -5,7 +5,6 @@ namespace App\Notifications;
 use App\Services\OtpService;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 
 /**
@@ -22,7 +21,9 @@ use Illuminate\Notifications\Messages\MailMessage;
  * see User::sendEmailVerificationNotification — so the database holds only a
  * hash of it, exactly as for a code sent on its own.
  */
-class VerifyEmailWithCode extends VerifyEmail implements ShouldQueue
+// Sent immediately, not queued: the person is waiting on screen and the
+// code expires after ten minutes, so it must not depend on the cron worker.
+class VerifyEmailWithCode extends VerifyEmail
 {
     use Queueable;
 

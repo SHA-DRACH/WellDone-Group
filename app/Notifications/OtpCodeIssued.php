@@ -4,7 +4,6 @@ namespace App\Notifications;
 
 use App\Services\OtpService;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
@@ -14,7 +13,9 @@ use Illuminate\Notifications\Notification;
  * The code is passed in memory and never persisted in readable form — the
  * database holds only a hash of it.
  */
-class OtpCodeIssued extends Notification implements ShouldQueue
+// Sent immediately, not queued: the person is waiting on screen and the
+// code expires after ten minutes, so it must not depend on the cron worker.
+class OtpCodeIssued extends Notification
 {
     use Queueable;
 
