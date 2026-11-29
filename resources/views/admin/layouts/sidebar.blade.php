@@ -98,6 +98,17 @@
             @if($unreadInbox) <span class="badge bg-danger rounded-pill">{{ $unreadInbox }}</span> @endif
         </a>
 
+        @can('company_documents.view')
+            <a class="nav-link {{ active_when('admin.company-documents.*') }}" href="{{ route('admin.company-documents.index') }}">
+                <i class="fa-solid fa-file-word"></i> Company Documents
+            </a>
+        @endcan
+        @can('document_register.view')
+            <a class="nav-link {{ active_when('admin.document-register.*') }}" href="{{ route('admin.document-register.index') }}">
+                <i class="fa-solid fa-fingerprint"></i> Document Register
+            </a>
+        @endcan
+
         {{-- ------------------------------------------------ Leads --}}
         @canany(['quotes.view', 'contact.view', 'applications.view', 'newsletters.view'])
             <div class="nav-section">Leads &amp; Enquiries</div>
@@ -154,6 +165,11 @@
         {{-- ------------------------------------------------ Content --}}
         @canany(['sliders.view', 'projects.view', 'galleries.view', 'blogs.view', 'testimonials.view', 'partners.view', 'downloads.view'])
             <div class="nav-section">Website Content</div>
+            @can('site_text.update')
+                <a class="nav-link {{ active_when('admin.site-text.*') }}" href="{{ route('admin.site-text.edit') }}">
+                    <i class="fa-solid fa-pen-to-square"></i> Website Text
+                </a>
+            @endcan
 
             @can('sliders.view')
                 <a class="nav-link {{ active_when('admin.sliders.*') }}" href="{{ route('admin.sliders.index') }}">
@@ -295,7 +311,17 @@
             @endcan
         @endcanany
 
+        @can('create-system-administrators')
+            <div class="nav-section">System Control</div>
+            <a class="nav-link {{ active_when('admin.system-administrators.*') }}" href="{{ route('admin.system-administrators.index') }}">
+                <i class="fa-solid fa-user-shield"></i> System Administrators
+            </a>
+        @endcan
+
         <div class="nav-section">Account</div>
+        <a class="nav-link" href="{{ route('two-factor.settings') }}">
+            <i class="fa-solid fa-shield-halved"></i> Two-step sign-in
+        </a>
         <a class="nav-link {{ active_when('admin.profile.*') }}" href="{{ route('admin.profile.edit') }}">
             <i class="fa-solid fa-user"></i> My Profile
         </a>

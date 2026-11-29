@@ -45,6 +45,12 @@ class LoginController extends Controller
         );
     }
 
+    /** No "remember me": sessions end after a period of inactivity. */
+    protected function attemptLogin(Request $request): bool
+    {
+        return $this->guard()->attempt($this->credentials($request));
+    }
+
     protected function sendFailedLoginResponse(Request $request)
     {
         $exists = User::query()

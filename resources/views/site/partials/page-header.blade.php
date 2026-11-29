@@ -12,7 +12,7 @@
         @isset($breadcrumbs)
             <nav aria-label="Breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('site.home') }}">Home</a></li>
+                    <li class="breadcrumb-item"><a href="{{ route('site.home') }}">{{ site_text('page-header.home', 'Home') }}</a></li>
                     @foreach($breadcrumbs as $label => $url)
                         @if($url && ! $loop->last)
                             <li class="breadcrumb-item"><a href="{{ $url }}">{{ $label }}</a></li>

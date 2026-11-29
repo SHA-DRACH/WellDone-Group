@@ -19,6 +19,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  */
 class EmployeeDocument extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use HasExpiry;
     use LogsActivity;
     use SoftDeletes;
@@ -85,5 +86,10 @@ class EmployeeDocument extends Model
     public function getTypeLabelAttribute(): string
     {
         return self::TYPES[$this->type] ?? ucfirst((string) $this->type);
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'file_path', 'disk' => 'local', 'kind' => 'Employee document', 'title' => (string) ($this->original_name ?: 'Employee document')];
     }
 }

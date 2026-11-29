@@ -23,6 +23,8 @@ import { initAdmin } from './modules/admin';
 import { initEditor } from './modules/editor';
 import { initMisc } from './modules/misc';
 import { initVideo } from './modules/video';
+import { initFileCheck } from './modules/file-check';
+import { initIdle } from './modules/idle';
 import { initPasswordToggles } from './modules/password-toggle';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -44,5 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMisc();
     initVideo();
     initPasswordToggles();
+    initIdle();
+    initFileCheck();
     initAssistant();
 });

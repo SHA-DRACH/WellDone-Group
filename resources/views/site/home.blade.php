@@ -89,15 +89,14 @@
             <div class="container position-relative" style="z-index: 1;">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-5" data-aos="fade-right">
-                        <span class="eyebrow">Welcome</span>
+                        <span class="eyebrow">{{ site_text('home.welcome', 'Welcome') }}</span>
                         <h2 id="welcome-video-heading" class="mb-3">{{ $welcomeVideo['heading'] }}</h2>
                         @if($welcomeVideo['body'])
                             <p class="lead mb-4">{{ $welcomeVideo['body'] }}</p>
                         @endif
 
                         <div class="d-flex flex-wrap align-items-center gap-3">
-                            <a href="{{ route('site.about') }}" class="btn btn-gold">
-                                Discover our story <i class="fa-solid fa-arrow-right-long ms-2"></i>
+                            <a href="{{ route('site.about') }}" class="btn btn-gold">{{ site_text('home.discover-our-story', 'Discover our story') }} <i class="fa-solid fa-arrow-right-long ms-2"></i>
                             </a>
                             @if($welcomeVideo['duration'])
                                 <span class="video-length">
@@ -123,7 +122,7 @@
             <div class="row align-items-center g-5">
                 <div class="col-lg-6" data-aos="fade-right">
                     <div class="section-title">
-                        <span class="eyebrow">About WellDone Group</span>
+                        <span class="eyebrow">{{ site_text('home.about-welldone-group', 'About WellDone Group') }}</span>
                         <h2>{{ setting('home.about_heading') }}</h2>
                         <p>{{ setting('home.about_body') }}</p>
                     </div>
@@ -133,7 +132,7 @@
                             <div class="feature-item">
                                 <span class="feature-icon"><i class="fa-solid fa-bullseye"></i></span>
                                 <div>
-                                    <h4>Our Mission</h4>
+                                    <h4>{{ site_text('home.our-mission', 'Our Mission') }}</h4>
                                     <p>{{ \Illuminate\Support\Str::limit(setting('company.mission'), 130) }}</p>
                                 </div>
                             </div>
@@ -142,7 +141,7 @@
                             <div class="feature-item">
                                 <span class="feature-icon"><i class="fa-solid fa-eye"></i></span>
                                 <div>
-                                    <h4>Our Vision</h4>
+                                    <h4>{{ site_text('home.our-vision', 'Our Vision') }}</h4>
                                     <p>{{ \Illuminate\Support\Str::limit(setting('company.vision'), 130) }}</p>
                                 </div>
                             </div>
@@ -150,8 +149,8 @@
                     </div>
 
                     <div class="d-flex flex-wrap gap-3">
-                        <a href="{{ route('site.about') }}" class="btn btn-primary">More About Us</a>
-                        <a href="{{ route('site.leadership') }}" class="btn btn-outline-primary">Meet the Team</a>
+                        <a href="{{ route('site.about') }}" class="btn btn-primary">{{ site_text('home.more-about-us', 'More About Us') }}</a>
+                        <a href="{{ route('site.leadership') }}" class="btn btn-outline-primary">{{ site_text('home.meet-the-team', 'Meet the Team') }}</a>
                     </div>
                 </div>
 
@@ -179,9 +178,9 @@
     <section class="section section--surface">
         <div class="container">
             <div class="section-title text-center">
-                <span class="eyebrow">Business Divisions</span>
-                <h2>Five divisions, one standard of delivery</h2>
-                <p>Each division operates with its own specialists and licences, and reports to the same group standards for safety, compliance and client communication.</p>
+                <span class="eyebrow">{{ site_text('home.business-divisions', 'Business Divisions') }}</span>
+                <h2>{{ site_text('home.five-divisions-one-standard-of-delivery', 'Five divisions, one standard of delivery') }}</h2>
+                <p>{{ site_text('home.each-division-operates-with-its-own-specialis', 'Each division operates with its own specialists and licences, and reports to the same group standards for safety, compliance and client communication.') }}</p>
             </div>
 
             <div class="row g-4 justify-content-center">
@@ -195,8 +194,7 @@
                                 <span class="division-card__icon"><i class="{{ $division->icon }}" aria-hidden="true"></i></span>
                                 <h3>{{ $division->name }}</h3>
                                 <p>{{ \Illuminate\Support\Str::limit($division->tagline ?: $division->summary, 95) }}</p>
-                                <a href="{{ route('site.divisions.show', $division->slug) }}" class="stretched-link text-decoration-none">
-                                    Explore division <i class="fa-solid fa-arrow-right-long ms-1"></i>
+                                <a href="{{ route('site.divisions.show', $division->slug) }}" class="stretched-link text-decoration-none">{{ site_text('home.explore-division', 'Explore division') }} <i class="fa-solid fa-arrow-right-long ms-1"></i>
                                 </a>
                             </div>
                         </article>
@@ -212,8 +210,8 @@
         <section class="section">
             <div class="container">
                 <div class="section-title text-center">
-                    <span class="eyebrow">Why Choose Us</span>
-                    <h2>What you get when you contract WellDone</h2>
+                    <span class="eyebrow">{{ site_text('home.why-choose-us', 'Why Choose Us') }}</span>
+                    <h2>{{ site_text('home.what-you-get-when-you-contract-welldone', 'What you get when you contract WellDone') }}</h2>
                 </div>
 
                 <div class="row g-4">
@@ -237,11 +235,10 @@
             <div class="container">
                 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                     <div class="section-title mb-0">
-                        <span class="eyebrow">Selected Work</span>
-                        <h2>Projects delivered</h2>
+                        <span class="eyebrow">{{ site_text('home.selected-work', 'Selected Work') }}</span>
+                        <h2>{{ site_text('home.projects-delivered', 'Projects delivered') }}</h2>
                     </div>
-                    <a href="{{ route('site.projects.index') }}" class="btn btn-outline-primary">
-                        All projects <i class="fa-solid fa-arrow-right-long ms-1"></i>
+                    <a href="{{ route('site.projects.index') }}" class="btn btn-outline-primary">{{ site_text('home.all-projects', 'All projects') }} <i class="fa-solid fa-arrow-right-long ms-1"></i>
                     </a>
                 </div>
 
@@ -261,8 +258,8 @@
         <section class="section">
             <div class="container">
                 <div class="section-title text-center">
-                    <span class="eyebrow">Client Feedback</span>
-                    <h2>What our clients say</h2>
+                    <span class="eyebrow">{{ site_text('home.client-feedback', 'Client Feedback') }}</span>
+                    <h2>{{ site_text('home.what-our-clients-say', 'What our clients say') }}</h2>
                 </div>
 
                 <div class="swiper pb-5" data-slider data-per-view="3" data-gap="24">
@@ -284,8 +281,8 @@
         <section class="section section--tight section--surface">
             <div class="container">
                 <div class="section-title text-center mb-4">
-                    <span class="eyebrow">Partners &amp; Accreditations</span>
-                    <h2 class="h4 mb-0">Registered, licensed and affiliated</h2>
+                    <span class="eyebrow">{{ site_text('home.partners-accreditations', 'Partners & Accreditations') }}</span>
+                    <h2 class="h4 mb-0">{{ site_text('home.registered-licensed-and-affiliated', 'Registered, licensed and affiliated') }}</h2>
                 </div>
 
                 <div class="row g-3 justify-content-center">
@@ -311,11 +308,10 @@
             <div class="container">
                 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                     <div class="section-title mb-0">
-                        <span class="eyebrow">Newsroom</span>
-                        <h2>Latest news &amp; insight</h2>
+                        <span class="eyebrow">{{ site_text('home.newsroom', 'Newsroom') }}</span>
+                        <h2>{{ site_text('home.latest-news-insight', 'Latest news & insight') }}</h2>
                     </div>
-                    <a href="{{ route('site.blog.index') }}" class="btn btn-outline-primary">
-                        All articles <i class="fa-solid fa-arrow-right-long ms-1"></i>
+                    <a href="{{ route('site.blog.index') }}" class="btn btn-outline-primary">{{ site_text('home.all-articles', 'All articles') }} <i class="fa-solid fa-arrow-right-long ms-1"></i>
                     </a>
                 </div>
 
@@ -340,12 +336,8 @@
                         <p>{{ setting('home.cta_body') }}</p>
                     </div>
                     <div class="col-lg-4 text-lg-end">
-                        <a href="{{ route('site.quote.create') }}" class="btn btn-gold btn-lg w-100 w-lg-auto mb-2">
-                            Request a Quote
-                        </a>
-                        <a href="{{ route('site.contact') }}" class="btn btn-outline-light w-100 w-lg-auto">
-                            Talk to our team
-                        </a>
+                        <a href="{{ route('site.quote.create') }}" class="btn btn-gold btn-lg w-100 w-lg-auto mb-2">{{ site_text('home.request-a-quote', 'Request a Quote') }}</a>
+                        <a href="{{ route('site.contact') }}" class="btn btn-outline-light w-100 w-lg-auto">{{ site_text('home.talk-to-our-team', 'Talk to our team') }}</a>
                     </div>
                 </div>
             </div>

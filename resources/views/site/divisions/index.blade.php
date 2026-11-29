@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Business Divisions',
-        'subtitle' => 'Four specialist divisions operating under one group standard for safety, compliance and delivery.',
+        'title' => site_text('divisions.business-divisions', 'Business Divisions'),
+        'subtitle' => site_text('divisions.four-specialist-divisions-operating-under-one', 'Four specialist divisions operating under one group standard for safety, compliance and delivery.'),
         'breadcrumbs' => ['Divisions' => null],
     ])
 
@@ -46,9 +46,7 @@
                             <a href="{{ route('site.divisions.show', $division->slug) }}" class="btn btn-primary">
                                 Explore {{ $division->name }}
                             </a>
-                            <a href="{{ route('site.quote.create', ['division' => $division->id]) }}" class="btn btn-outline-primary">
-                                Request a quote
-                            </a>
+                            <a href="{{ route('site.quote.create', ['division' => $division->id]) }}" class="btn btn-outline-primary">{{ site_text('divisions.request-a-quote', 'Request a quote') }}</a>
                         </div>
                     </div>
                 </div>

@@ -20,6 +20,7 @@ use Illuminate\Support\Str;
  */
 class JobApplication extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use HasFactory;
     use ScopedToDivision;
 
@@ -207,5 +208,10 @@ class JobApplication extends Model
             'hired' => 7,
             default => 0,
         };
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'resume_path', 'disk' => 'local', 'kind' => 'Job application CV', 'title' => (string) ($this->resume_original_name ?: 'CV '.$this->reference)];
     }
 }

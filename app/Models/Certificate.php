@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Certificate extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use HasFactory;
     use HasMediaPaths;
 
@@ -50,5 +51,10 @@ class Certificate extends Model
     public function getIsExpiredAttribute(): bool
     {
         return $this->expires_at !== null && $this->expires_at->isPast();
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'file_path', 'disk' => 'public', 'kind' => 'Certificate', 'title' => (string) ($this->title)];
     }
 }

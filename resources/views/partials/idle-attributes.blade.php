@@ -1,0 +1,1 @@
+@auth data-idle-minutes="{{ (int) config('security.idle_minutes') }}" data-idle-ping="{{ route('session.ping') }}" data-idle-logout="{{ route('logout') }}" data-idle-login="{{ route('login', ['timeout' => 1]) }}" @endauth

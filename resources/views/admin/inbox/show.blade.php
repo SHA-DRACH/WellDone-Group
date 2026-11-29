@@ -49,6 +49,7 @@
             </div>
 
             @if($message->hasAttachment())
+                <div class="mb-2">@include('partials.doc-id', ['model' => $message])</div>
                 <div class="table-card mb-4">
                     <div class="p-3 border-bottom d-flex justify-content-between align-items-center gap-2">
                         <div class="small text-truncate">

@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Our Services',
-        'subtitle' => 'Everything WellDone Group delivers, grouped by the division that owns it.',
+        'title' => site_text('services.our-services', 'Our Services'),
+        'subtitle' => site_text('services.everything-welldone-group-delivers-grouped-by', 'Everything WellDone Group delivers, grouped by the division that owns it.'),
         'breadcrumbs' => ['Services' => null],
     ])
 
@@ -12,7 +12,7 @@
         <div class="container">
             <div class="filter-pills">
                 <a href="{{ route('site.services.index') }}"
-                   class="filter-pill {{ $activeDivision ? '' : 'active' }}">All divisions</a>
+                   class="filter-pill {{ $activeDivision ? '' : 'active' }}">{{ site_text('services.all-divisions', 'All divisions') }}</a>
                 @foreach($allDivisions as $division)
                     <a href="{{ route('site.services.index', ['division' => $division->slug]) }}"
                        class="filter-pill {{ $activeDivision === $division->slug ? 'active' : '' }}">{{ $division->name }}</a>
@@ -37,7 +37,7 @@
             @empty
                 <div class="empty-state">
                     <i class="fa-solid fa-folder-open"></i>
-                    <p>No services are published for this division yet.</p>
+                    <p>{{ site_text('services.no-services-are-published-for-this-division-y', 'No services are published for this division yet.') }}</p>
                 </div>
             @endforelse
         </div>

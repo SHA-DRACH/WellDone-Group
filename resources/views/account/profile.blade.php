@@ -1,5 +1,9 @@
 @extends('account.layout')
 
+@section('title', 'My Details')
+@section('page-title', 'My Details')
+@section('page-subtitle', 'Keep your details current: they pre-fill every form.')
+
 @section('account-content')
 
     <div class="card-soft p-4 mb-4">

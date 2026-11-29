@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class JobApplicationDocument extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use HasFactory;
 
     public const TYPES = ['cv', 'cover_letter', 'certificate', 'reference', 'identification', 'other'];
@@ -52,5 +53,10 @@ class JobApplicationDocument extends Model
     public function getHumanSizeAttribute(): string
     {
         return \App\Support\Format::fileSize((int) $this->size);
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'path', 'disk' => 'local', 'kind' => 'Job application document', 'title' => (string) ($this->original_name ?: 'Application document')];
     }
 }

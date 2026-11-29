@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'News & Insights',
-        'subtitle' => 'Company announcements, project updates and commentary from across the group.',
+        'title' => site_text('blog.news-insights', 'News & Insights'),
+        'subtitle' => site_text('blog.company-announcements-project-updates-and-com', 'Company announcements, project updates and commentary from across the group.'),
         'breadcrumbs' => ['News' => null],
     ])
 
@@ -21,8 +21,8 @@
                             <div class="col-12">
                                 <div class="empty-state">
                                     <i class="fa-regular fa-newspaper"></i>
-                                    <p>No articles match your search.</p>
-                                    <a href="{{ route('site.blog.index') }}" class="btn btn-outline-primary btn-sm">Clear filters</a>
+                                    <p>{{ site_text('blog.no-articles-match-your-search', 'No articles match your search.') }}</p>
+                                    <a href="{{ route('site.blog.index') }}" class="btn btn-outline-primary btn-sm">{{ site_text('blog.clear-filters', 'Clear filters') }}</a>
                                 </div>
                             </div>
                         @endforelse
@@ -33,7 +33,7 @@
 
                 <aside class="col-lg-4">
                     <div class="card-soft p-4 mb-4">
-                        <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">Search</h2>
+                        <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('blog.search', 'Search') }}</h2>
                         <form method="GET" action="{{ route('site.blog.index') }}">
                             <div class="input-group">
                                 <label class="visually-hidden" for="blog-search">Search articles</label>
@@ -46,12 +46,12 @@
 
                     @if($categories->isNotEmpty())
                         <div class="card-soft p-4 mb-4">
-                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">Categories</h2>
+                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('blog.categories', 'Categories') }}</h2>
                             <ul class="list-unstyled mb-0">
                                 <li class="mb-2">
                                     <a href="{{ route('site.blog.index') }}"
                                        class="d-flex justify-content-between text-decoration-none {{ empty($filters['category']) ? 'fw-bold text-primary' : '' }}">
-                                        <span>All articles</span>
+                                        <span>{{ site_text('blog.all-articles', 'All articles') }}</span>
                                     </a>
                                 </li>
                                 @foreach($categories as $category)
@@ -69,7 +69,7 @@
 
                     @if($featured->isNotEmpty())
                         <div class="card-soft p-4 mb-4">
-                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">Featured</h2>
+                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('blog.featured', 'Featured') }}</h2>
                             @foreach($featured as $post)
                                 <article class="d-flex gap-3 {{ $loop->last ? '' : 'mb-3 pb-3 border-bottom' }}">
                                     <img src="{{ $post->featured_image_url }}" alt="" loading="lazy"
@@ -90,7 +90,7 @@
 
                     @if($tags->isNotEmpty())
                         <div class="card-soft p-4">
-                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">Topics</h2>
+                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('blog.topics', 'Topics') }}</h2>
                             <div class="d-flex flex-wrap gap-2">
                                 @foreach($tags as $tag)
                                     <a href="{{ route('site.blog.index', ['tag' => $tag->slug]) }}"

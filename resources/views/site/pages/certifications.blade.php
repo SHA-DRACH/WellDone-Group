@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Certifications & Accreditations',
-        'subtitle' => 'Registrations, licences and permits held by WellDone Group Inc.',
+        'title' => site_text('certifications.certifications-accreditations', 'Certifications & Accreditations'),
+        'subtitle' => site_text('certifications.registrations-licences-and-permits-held-by-we', 'Registrations, licences and permits held by WellDone Group Inc.'),
         'breadcrumbs' => ['About' => route('site.about'), 'Certifications' => null],
     ])
 
@@ -30,15 +30,15 @@
 
                             <dl class="row small mb-0">
                                 @if($certificate->reference_number)
-                                    <dt class="col-6 text-muted fw-normal">Reference</dt>
+                                    <dt class="col-6 text-muted fw-normal">{{ site_text('certifications.reference', 'Reference') }}</dt>
                                     <dd class="col-6 text-end">{{ $certificate->reference_number }}</dd>
                                 @endif
                                 @if($certificate->issued_at)
-                                    <dt class="col-6 text-muted fw-normal">Issued</dt>
+                                    <dt class="col-6 text-muted fw-normal">{{ site_text('certifications.issued', 'Issued') }}</dt>
                                     <dd class="col-6 text-end">{{ $certificate->issued_at->format('M Y') }}</dd>
                                 @endif
                                 @if($certificate->expires_at)
-                                    <dt class="col-6 text-muted fw-normal">Valid until</dt>
+                                    <dt class="col-6 text-muted fw-normal">{{ site_text('certifications.valid-until', 'Valid until') }}</dt>
                                     <dd class="col-6 text-end {{ $certificate->is_expired ? 'text-danger' : '' }}">
                                         {{ $certificate->expires_at->format('M Y') }}
                                     </dd>
@@ -47,8 +47,7 @@
 
                             @if($certificate->file_url)
                                 <a href="{{ $certificate->file_url }}" class="btn btn-sm btn-outline-primary w-100 mt-3" download>
-                                    <i class="fa-solid fa-file-arrow-down me-2"></i>View certificate
-                                </a>
+                                    <i class="fa-solid fa-file-arrow-down me-2"></i>{{ site_text('certifications.view-certificate', 'View certificate') }}</a>
                             @endif
                         </article>
                     </div>
@@ -56,7 +55,7 @@
                     <div class="col-12">
                         <div class="empty-state">
                             <i class="fa-solid fa-certificate"></i>
-                            <p>Certificates have not been published yet.</p>
+                            <p>{{ site_text('certifications.certificates-have-not-been-published-yet', 'Certificates have not been published yet.') }}</p>
                         </div>
                     </div>
                 @endforelse

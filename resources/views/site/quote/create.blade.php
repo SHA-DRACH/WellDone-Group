@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Request a Quote',
-        'subtitle' => 'Three short steps. Tell us what you need, describe the scope, and let us know how to reach you.',
+        'title' => site_text('quote-create.request-a-quote', 'Request a Quote'),
+        'subtitle' => site_text('quote-create.three-short-steps-tell-us-what-you-need-descr', 'Three short steps. Tell us what you need, describe the scope, and let us know how to reach you.'),
         'breadcrumbs' => ['Request a Quote' => null],
     ])
 
@@ -31,7 +31,7 @@
                             {{-- ---------------------------------------- Step 1 --}}
                             <fieldset class="wizard-pane">
                                 <legend class="h5 mb-1">Which services do you need?</legend>
-                                <p class="text-muted small mb-4">Select everything that applies — you can pick from more than one division.</p>
+                                <p class="text-muted small mb-4">{{ site_text('quote-create.select-everything-that-applies-you-can-pick-f', 'Select everything that applies — you can pick from more than one division.') }}</p>
 
                                 @error('services')
                                     <div class="alert alert-danger py-2 small">{{ $message }}</div>
@@ -86,7 +86,7 @@
                             {{-- ---------------------------------------- Step 2 --}}
                             <fieldset class="wizard-pane">
                                 <legend class="h5 mb-1">Tell us about the project</legend>
-                                <p class="text-muted small mb-4">The more detail you give, the more accurate our quotation will be.</p>
+                                <p class="text-muted small mb-4">{{ site_text('quote-create.the-more-detail-you-give-the-more-accurate-ou', 'The more detail you give, the more accurate our quotation will be.') }}</p>
 
                                 <div class="row g-3">
                                     <div class="col-12">
@@ -166,7 +166,7 @@
                             {{-- ---------------------------------------- Step 3 --}}
                             <fieldset class="wizard-pane">
                                 <legend class="h5 mb-1">How can we reach you?</legend>
-                                <p class="text-muted small mb-4">We will send your reference number to this address immediately.</p>
+                                <p class="text-muted small mb-4">{{ site_text('quote-create.we-will-send-your-reference-number-to-this-ad', 'We will send your reference number to this address immediately.') }}</p>
 
                                 <div class="row g-3">
                                     {{-- Pre-filled from the signed-in account; still editable. --}}
@@ -231,16 +231,13 @@
                             {{-- ---------------------------------------- Navigation --}}
                             <div class="d-flex flex-wrap gap-2 justify-content-between mt-4 pt-4 border-top">
                                 <button type="button" class="btn btn-outline-secondary d-none" data-wizard-prev>
-                                    <i class="fa-solid fa-arrow-left-long me-2"></i>Back
-                                </button>
+                                    <i class="fa-solid fa-arrow-left-long me-2"></i>{{ site_text('quote-create.back', 'Back') }}</button>
 
                                 <div class="ms-auto d-flex gap-2">
-                                    <button type="button" class="btn btn-primary" data-wizard-next>
-                                        Continue<i class="fa-solid fa-arrow-right-long ms-2"></i>
+                                    <button type="button" class="btn btn-primary" data-wizard-next>{{ site_text('quote-create.continue', 'Continue') }} <i class="fa-solid fa-arrow-right-long ms-2"></i>
                                     </button>
                                     <button type="submit" class="btn btn-gold btn-lg d-none" data-wizard-submit>
-                                        <i class="fa-solid fa-paper-plane me-2"></i>Submit request
-                                    </button>
+                                        <i class="fa-solid fa-paper-plane me-2"></i>{{ site_text('quote-create.submit-request', 'Submit request') }}</button>
                                 </div>
                             </div>
                         </form>

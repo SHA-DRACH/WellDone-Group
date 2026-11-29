@@ -30,23 +30,23 @@
                     </div>
 
                     @if($career->responsibilities)
-                        <h2 class="h4 mt-5 mb-3">Key responsibilities</h2>
+                        <h2 class="h4 mt-5 mb-3">{{ site_text('careers-show.key-responsibilities', 'Key responsibilities') }}</h2>
                         <div class="prose">{!! $career->responsibilities !!}</div>
                     @endif
 
                     @if($career->requirements)
-                        <h2 class="h4 mt-5 mb-3">Requirements</h2>
+                        <h2 class="h4 mt-5 mb-3">{{ site_text('careers-show.requirements', 'Requirements') }}</h2>
                         <div class="prose">{!! $career->requirements !!}</div>
                     @endif
 
                     @if($career->benefits)
-                        <h2 class="h4 mt-5 mb-3">What we offer</h2>
+                        <h2 class="h4 mt-5 mb-3">{{ site_text('careers-show.what-we-offer', 'What we offer') }}</h2>
                         <div class="prose">{!! $career->benefits !!}</div>
                     @endif
 
                     {{-- Application form --}}
                     <div id="apply" class="form-panel mt-5">
-                        <h2 class="h4 mb-1">Apply for this role</h2>
+                        <h2 class="h4 mb-1">{{ site_text('careers-show.apply-for-this-role', 'Apply for this role') }}</h2>
                         <p class="text-muted small mb-4">
                             Fields marked <span class="required-mark">*</span> are required.
                             Your résumé must be a PDF or Word document, no larger than 5&nbsp;MB.
@@ -175,8 +175,7 @@
 
                                 <div class="col-12">
                                     <button type="submit" class="btn btn-primary btn-lg">
-                                        <i class="fa-solid fa-paper-plane me-2"></i>Submit application
-                                    </button>
+                                        <i class="fa-solid fa-paper-plane me-2"></i>{{ site_text('careers-show.submit-application', 'Submit application') }}</button>
                                 </div>
                             </form>
                         @endif
@@ -185,46 +184,46 @@
 
                 <aside class="col-lg-4">
                     <div class="card-soft p-4 mb-4 position-sticky" style="top: 100px;">
-                        <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">Role summary</h2>
+                        <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('careers-show.role-summary', 'Role summary') }}</h2>
                         <dl class="row small mb-4">
                             @if($career->division)
-                                <dt class="col-5 text-muted fw-normal">Division</dt>
+                                <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.division', 'Division') }}</dt>
                                 <dd class="col-7">{{ $career->division->name }}</dd>
                             @endif
                             @if($career->department)
-                                <dt class="col-5 text-muted fw-normal">Department</dt>
+                                <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.department', 'Department') }}</dt>
                                 <dd class="col-7">{{ $career->department }}</dd>
                             @endif
                             @if($career->location)
-                                <dt class="col-5 text-muted fw-normal">Location</dt>
+                                <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.location', 'Location') }}</dt>
                                 <dd class="col-7">{{ $career->location }}</dd>
                             @endif
-                            <dt class="col-5 text-muted fw-normal">Type</dt>
+                            <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.type', 'Type') }}</dt>
                             <dd class="col-7">{{ $career->employment_type_label }}</dd>
-                            <dt class="col-5 text-muted fw-normal">Level</dt>
+                            <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.level', 'Level') }}</dt>
                             <dd class="col-7">{{ $career->experience_level_label }}</dd>
-                            <dt class="col-5 text-muted fw-normal">Positions</dt>
+                            <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.positions', 'Positions') }}</dt>
                             <dd class="col-7">{{ $career->positions_available }}</dd>
                             @if($career->salary_range)
-                                <dt class="col-5 text-muted fw-normal">Salary</dt>
+                                <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.salary', 'Salary') }}</dt>
                                 <dd class="col-7">{{ $career->salary_range }}</dd>
                             @endif
                             @if($career->closes_at)
-                                <dt class="col-5 text-muted fw-normal">Closes</dt>
+                                <dt class="col-5 text-muted fw-normal">{{ site_text('careers-show.closes', 'Closes') }}</dt>
                                 <dd class="col-7">{{ $career->closes_at->format('j F Y') }}</dd>
                             @endif
                         </dl>
 
                         @if($career->is_open)
-                            <a href="#apply" class="btn btn-primary w-100">Apply now</a>
+                            <a href="#apply" class="btn btn-primary w-100">{{ site_text('careers-show.apply-now', 'Apply now') }}</a>
                         @else
-                            <span class="btn btn-secondary w-100 disabled">Applications closed</span>
+                            <span class="btn btn-secondary w-100 disabled">{{ site_text('careers-show.applications-closed', 'Applications closed') }}</span>
                         @endif
                     </div>
 
                     @if($others->isNotEmpty())
                         <div class="card-soft p-4">
-                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">Other openings</h2>
+                            <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('careers-show.other-openings', 'Other openings') }}</h2>
                             <ul class="list-unstyled mb-0">
                                 @foreach($others as $other)
                                     <li class="{{ $loop->last ? '' : 'mb-2 pb-2 border-bottom' }}">

@@ -40,6 +40,15 @@ Route::name('site.')->group(function () {
     // --------------------------------------------------- Company
     Route::get('/about', [PageController::class, 'about'])->name('about');
     Route::get('/about/leadership', [PageController::class, 'leadership'])->name('leadership');
+    Route::get('/about/brochure', [PageController::class, 'brochure'])->name('brochure');
+
+    // Is this document genuine? Reached from its QR code or Document ID.
+    Route::controller(\App\Http\Controllers\Site\VerifyDocumentController::class)->middleware('throttle:30,1')->group(function () {
+        Route::get('/verify', 'index')->name('verify');
+        Route::post('/verify', 'search')->name('verify.search');
+        Route::get('/verify/{token}', 'show')->name('verify.show')->where('token', '[A-Za-z0-9]{40}');
+    });
+
     Route::get('/about/csr', [PageController::class, 'csr'])->name('csr');
     Route::get('/about/certifications', [PageController::class, 'certifications'])->name('certifications');
     Route::get('/faqs', [PageController::class, 'faqs'])->name('faqs');
@@ -186,6 +195,20 @@ Route::middleware('throttle:otp')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/password/change', [ForcedPasswordChangeController::class, 'show'])->name('password.change');
     Route::put('/password/change', [ForcedPasswordChangeController::class, 'update'])->name('password.change.update');
+
+    // Two-step sign-in.
+    Route::controller(\App\Http\Controllers\Auth\TwoFactorController::class)->name('two-factor.')->group(function () {
+        Route::get('/two-step', 'challenge')->name('challenge');
+        Route::post('/two-step', 'verify')->name('verify')->middleware('throttle:20,1');
+        Route::get('/security/two-step', 'settings')->name('settings');
+        Route::post('/security/two-step', 'enable')->name('enable')->middleware('throttle:10,1');
+        Route::post('/security/two-step/confirm', 'confirm')->name('confirm')->middleware('throttle:10,1');
+        Route::post('/security/two-step/recovery-codes', 'recoveryCodes')->name('recovery')->middleware('throttle:10,1');
+        Route::delete('/security/two-step', 'disable')->name('disable')->middleware('throttle:10,1');
+    });
+
+    // "Still working": reported by an open page while somebody is typing.
+    Route::post('/session/ping', fn () => response()->noContent())->name('session.ping');
 });
 
 /*

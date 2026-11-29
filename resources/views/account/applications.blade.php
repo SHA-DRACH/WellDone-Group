@@ -1,5 +1,9 @@
 @extends('account.layout')
 
+@section('title', 'My Applications')
+@section('page-title', 'My Applications')
+@section('page-subtitle', 'Vacancies you have applied for.')
+
 @section('account-content')
 
     <div class="card-soft p-4">

@@ -231,6 +231,16 @@ final class Permissions
      */
     public const STAFF_MESSAGES_SEND = 'staff_messages.send';
 
+    /** Letters and notices on the letterhead, and the register of Doc IDs. */
+    public const COMPANY_DOCUMENTS_VIEW = 'company_documents.view';
+    public const COMPANY_DOCUMENTS_CREATE = 'company_documents.create';
+    public const COMPANY_DOCUMENTS_ISSUE = 'company_documents.issue';
+    public const COMPANY_DOCUMENTS_SEND = 'company_documents.send';
+    public const DOCUMENT_REGISTER_VIEW = 'document_register.view';
+
+    /** Changing the wording of the public website. */
+    public const SITE_TEXT_UPDATE = 'site_text.update';
+
     // ------------------------------------------------------------------
     // Finance
     // ------------------------------------------------------------------
@@ -347,6 +357,12 @@ final class Permissions
             ],
             'document_reviews' => [self::DOCUMENT_REVIEWS_SUBMIT, self::DOCUMENT_REVIEWS_REVIEW],
             'staff_messages' => [self::STAFF_MESSAGES_SEND],
+            'company_documents' => [
+                self::COMPANY_DOCUMENTS_VIEW, self::COMPANY_DOCUMENTS_CREATE,
+                self::COMPANY_DOCUMENTS_ISSUE, self::COMPANY_DOCUMENTS_SEND,
+            ],
+            'document_register' => [self::DOCUMENT_REGISTER_VIEW],
+            'site_text' => [self::SITE_TEXT_UPDATE],
 
             // ---------------------------------------------- Finance
             'payroll' => [self::PAYROLL_VIEW, self::PAYROLL_PROCESS, self::PAYROLL_APPROVE],
@@ -406,6 +422,9 @@ final class Permissions
             'division_records' => 'Division Operations Log',
             'document_reviews' => 'Document Reviews',
             'staff_messages' => 'Staff Messages',
+            'company_documents' => 'Company Documents',
+            'document_register' => 'Document Register',
+            'site_text' => 'Website Text',
             'finance_reports' => 'Finance Reports',
             default => str($module)->replace('_', ' ')->title()->toString(),
         };

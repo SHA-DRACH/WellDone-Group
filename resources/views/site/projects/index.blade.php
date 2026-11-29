@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Projects',
-        'subtitle' => 'Completed and ongoing work across our five divisions.',
+        'title' => site_text('projects.projects', 'Projects'),
+        'subtitle' => site_text('projects.completed-and-ongoing-work-across-our-five-di', 'Completed and ongoing work across our five divisions.'),
         'breadcrumbs' => ['Projects' => null],
     ])
 
@@ -58,8 +58,8 @@
                     <div class="col-12">
                         <div class="empty-state">
                             <i class="fa-solid fa-diagram-project"></i>
-                            <p>No projects match your filters.</p>
-                            <a href="{{ route('site.projects.index') }}" class="btn btn-outline-primary btn-sm">Clear filters</a>
+                            <p>{{ site_text('projects.no-projects-match-your-filters', 'No projects match your filters.') }}</p>
+                            <a href="{{ route('site.projects.index') }}" class="btn btn-outline-primary btn-sm">{{ site_text('projects.clear-filters', 'Clear filters') }}</a>
                         </div>
                     </div>
                 @endforelse

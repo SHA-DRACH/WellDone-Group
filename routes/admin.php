@@ -94,7 +94,30 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     Route::get('reviews', [DocumentReviewController::class, 'index'])->name('reviews.index');
     Route::get('reviews/{review}', [DocumentReviewController::class, 'show'])->name('reviews.show');
     Route::get('reviews/{review}/file', [DocumentReviewController::class, 'file'])->name('reviews.file');
+    Route::get('reviews/{review}/verified-copy', [DocumentReviewController::class, 'verifiedCopy'])->name('reviews.verified-copy');
     Route::post('reviews/{review}/decision', [DocumentReviewController::class, 'decide'])->name('reviews.decide');
+
+    // ------------------------------------------------ Company documents
+    Route::controller(\App\Http\Controllers\Admin\CompanyDocumentController::class)
+        ->prefix('company-documents')->name('company-documents.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('create', 'create')->name('create');
+            Route::get('template', 'template')->name('template');
+            Route::post('/', 'store')->name('store');
+            Route::get('{document}', 'show')->name('show');
+            Route::get('{document}/edit', 'edit')->name('edit');
+            Route::put('{document}', 'update')->name('update');
+            Route::post('{document}/issue', 'issue')->name('issue');
+            Route::get('{document}/download', 'download')->name('download');
+            Route::get('{document}/print', 'print')->name('print');
+            Route::post('{document}/send', 'send')->name('send')->middleware('throttle:10,60');
+        });
+    Route::get('document-register', [\App\Http\Controllers\Admin\DocumentRegisterController::class, 'index'])->name('document-register.index');
+    Route::get('document-register/{entry}/qr', [\App\Http\Controllers\Admin\DocumentRegisterController::class, 'qr'])->name('document-register.qr');
+
+    // ------------------------------------------------ Website text
+    Route::get('site-text/{page?}', [\App\Http\Controllers\Admin\SiteTextController::class, 'edit'])->name('site-text.edit');
+    Route::put('site-text/{page}', [\App\Http\Controllers\Admin\SiteTextController::class, 'update'])->name('site-text.update');
 
     // ------------------------------------------------ Staff messages (inbox)
     // Fixed segments before {message}.
@@ -113,6 +136,9 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
     // ------------------------------------------------ Access control
     Route::get('users/export', [UserController::class, 'export'])->name('users.export');
     Route::resource('users', UserController::class);
+    Route::post('users/{user}/reset-two-step', [UserController::class, 'resetTwoFactor'])->name('users.reset-two-factor');
+    Route::get('system-administrators', [\App\Http\Controllers\Admin\SystemAdministratorController::class, 'index'])->name('system-administrators.index');
+    Route::post('system-administrators', [\App\Http\Controllers\Admin\SystemAdministratorController::class, 'store'])->name('system-administrators.store')->middleware('throttle:10,60');
     Route::patch('users/{user}/toggle', [UserController::class, 'toggleActive'])->name('users.toggle');
     Route::resource('roles', RoleController::class)->except(['show']);
 

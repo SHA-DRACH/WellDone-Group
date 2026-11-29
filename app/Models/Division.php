@@ -19,6 +19,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  */
 class Division extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use HasFactory;
     use HasMediaPaths;
     use HasSlug;
@@ -184,5 +185,10 @@ class Division extends Model
     public function hasVideo(): bool
     {
         return filled($this->video_path) || $this->video_embed !== null;
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'brochure_path', 'disk' => 'public', 'kind' => 'Division brochure', 'title' => (string) ($this->name.' brochure')];
     }
 }

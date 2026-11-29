@@ -17,6 +17,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  */
 class Download extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use ScopedToDivision;
     use HasFactory;
     use HasMediaPaths;
@@ -98,5 +99,10 @@ class Download extends Model
     public function recordDownload(): void
     {
         $this->newQuery()->whereKey($this->getKey())->increment('download_count');
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'file_path', 'disk' => 'public', 'kind' => 'Download', 'title' => (string) ($this->title)];
     }
 }

@@ -13,6 +13,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 /** A course an employee is booked on or has completed, and any certificate it led to. */
 class EmployeeTraining extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use HasExpiry;
     use LogsActivity;
     use SoftDeletes;
@@ -94,5 +95,10 @@ class EmployeeTraining extends Model
             'cancelled' => 'secondary',
             default => 'warning',
         };
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'certificate_path', 'disk' => 'local', 'kind' => 'Training certificate', 'title' => (string) ($this->title ?: 'Training certificate')];
     }
 }

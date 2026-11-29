@@ -47,6 +47,20 @@ class PageController extends Controller
         ]);
     }
 
+    public function brochure(): View
+    {
+        seo()->set(['title' => 'Company Brochure — '.setting('company.name')]);
+
+        $files = collect(['brochure_outside' => 'Brochure: outside', 'brochure_inside' => 'Brochure: inside'])
+            ->map(fn (string $label, string $key) => ['label' => $label, 'value' => setting('company.'.$key)])
+            ->filter(fn (array $f) => filled($f['value']))
+            ->map(fn (array $f) => $f + ['url' => str_starts_with($f['value'], '/')
+                ? asset(ltrim($f['value'], '/'))
+                : \Illuminate\Support\Facades\Storage::disk('public')->url($f['value'])]);
+
+        return view('site.pages.brochure', ['files' => $files->values()]);
+    }
+
     public function csr(): View
     {
         seo()->set([

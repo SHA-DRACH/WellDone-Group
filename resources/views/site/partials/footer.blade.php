@@ -4,8 +4,8 @@
             <div class="cta-panel">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-6">
-                        <h2 class="h3 mb-2">Stay informed</h2>
-                        <p>Project updates, tenders and company news — a few times a month, no more.</p>
+                        <h2 class="h3 mb-2">{{ site_text('footer.stay-informed', 'Stay informed') }}</h2>
+                        <p>{{ site_text('footer.project-updates-tenders-and-company-news-a-fe', 'Project updates, tenders and company news — a few times a month, no more.') }}</p>
                     </div>
                     <div class="col-lg-6">
                         <form action="{{ route('site.newsletter.subscribe') }}" method="POST" class="newsletter-form">
@@ -20,7 +20,7 @@
                                 <input type="email" class="form-control @error('email') is-invalid @enderror"
                                        id="newsletter-email" name="email" placeholder="your.name@company.com"
                                        value="{{ old('email') }}" required>
-                                <button class="btn btn-gold" type="submit">Subscribe</button>
+                                <button class="btn btn-gold" type="submit">{{ site_text('footer.subscribe', 'Subscribe') }}</button>
                             </div>
 
                             @error('email')
@@ -33,9 +33,7 @@
                                 </div>
                             @endif
 
-                            <p class="small mb-0 mt-2" style="color: rgba(255,255,255,.65);">
-                                We send a confirmation link first. Unsubscribe at any time.
-                            </p>
+                            <p class="small mb-0 mt-2" style="color: rgba(255,255,255,.65);">{{ site_text('footer.we-send-a-confirmation-link-first-unsubscribe', 'We send a confirmation link first. Unsubscribe at any time.') }}</p>
                         </form>
                     </div>
                 </div>
@@ -53,7 +51,7 @@
                         <img src="{{ brand('logo_light') }}" class="brand-logo brand-logo--footer"
                              alt="{{ setting('company.name') }}" width="104" height="66">
                     @else
-                        <span class="brand-mark" aria-hidden="true"><strong>WD</strong></span>
+                        <span class="brand-mark" aria-hidden="true"><strong>{{ site_text('footer.wd', 'WD') }}</strong></span>
                     @endif
                     <span class="brand-text text-white">
                         <strong>{{ setting('company.name') }}</strong>
@@ -79,7 +77,7 @@
             </div>
 
             <div class="col-6 col-lg-2">
-                <h5>Divisions</h5>
+                <h5>{{ site_text('footer.divisions', 'Divisions') }}</h5>
                 <ul class="footer-links">
                     @foreach($navDivisions as $division)
                         <li><a href="{{ route('site.divisions.show', $division->slug) }}">{{ $division->name }}</a></li>
@@ -88,32 +86,32 @@
             </div>
 
             <div class="col-6 col-lg-2">
-                <h5>Company</h5>
+                <h5>{{ site_text('footer.company', 'Company') }}</h5>
                 <ul class="footer-links">
-                    <li><a href="{{ route('site.about') }}">About Us</a></li>
-                    <li><a href="{{ route('site.leadership') }}">Leadership</a></li>
-                    <li><a href="{{ route('site.projects.index') }}">Projects</a></li>
-                    <li><a href="{{ route('site.blog.index') }}">News</a></li>
-                    <li><a href="{{ route('site.careers.index') }}">Careers</a></li>
-                    <li><a href="{{ route('site.csr') }}">Responsibility</a></li>
-                    <li><a href="{{ route('site.downloads.index') }}">Downloads</a></li>
+                    <li><a href="{{ route('site.about') }}">{{ site_text('footer.about-us', 'About Us') }}</a></li>
+                    <li><a href="{{ route('site.leadership') }}">{{ site_text('footer.leadership', 'Leadership') }}</a></li>
+                    <li><a href="{{ route('site.projects.index') }}">{{ site_text('footer.projects', 'Projects') }}</a></li>
+                    <li><a href="{{ route('site.blog.index') }}">{{ site_text('footer.news', 'News') }}</a></li>
+                    <li><a href="{{ route('site.careers.index') }}">{{ site_text('footer.careers', 'Careers') }}</a></li>
+                    <li><a href="{{ route('site.csr') }}">{{ site_text('footer.responsibility', 'Responsibility') }}</a></li>
+                    <li><a href="{{ route('site.downloads.index') }}">{{ site_text('footer.downloads', 'Downloads') }}</a></li>
                     <li>
                         @auth
                             <a href="{{ \App\Support\Navigation::homeRouteFor(auth()->user()) }}">
                                 {{ auth()->user()->isClient() ? 'My Account' : 'My Dashboard' }}
                             </a>
                         @else
-                            <a href="{{ route('login') }}">Sign In</a>
+                            <a href="{{ route('login') }}">{{ site_text('footer.sign-in', 'Sign In') }}</a>
                         @endauth
                     </li>
                     @guest
-                        <li><a href="{{ route('register') }}">Create an Account</a></li>
+                        <li><a href="{{ route('register') }}">{{ site_text('footer.create-an-account', 'Create an Account') }}</a></li>
                     @endguest
                 </ul>
             </div>
 
             <div class="col-lg-4">
-                <h5>Get in touch</h5>
+                <h5>{{ site_text('footer.get-in-touch', 'Get in touch') }}</h5>
                 <ul class="footer-contact">
                     <li>
                         <i class="fa-solid fa-location-dot"></i>
@@ -155,9 +153,9 @@
                     &copy; {{ now()->year }} {{ setting('company.legal_name', setting('company.name')) }}. All rights reserved.
                 </p>
                 <ul class="list-inline mb-0">
-                    <li class="list-inline-item"><a href="{{ route('site.privacy') }}">Privacy Policy</a></li>
-                    <li class="list-inline-item"><a href="{{ route('site.terms') }}">Terms of Use</a></li>
-                    <li class="list-inline-item"><a href="{{ route('site.contact') }}">Contact</a></li>
+                    <li class="list-inline-item"><a href="{{ route('site.privacy') }}">{{ site_text('footer.privacy-policy', 'Privacy Policy') }}</a></li>
+                    <li class="list-inline-item"><a href="{{ route('site.terms') }}">{{ site_text('footer.terms-of-use', 'Terms of Use') }}</a></li>
+                    <li class="list-inline-item"><a href="{{ route('site.contact') }}">{{ site_text('footer.contact', 'Contact') }}</a></li>
                 </ul>
             </div>
         </div>

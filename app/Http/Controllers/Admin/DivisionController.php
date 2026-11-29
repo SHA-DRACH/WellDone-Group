@@ -40,8 +40,15 @@ class DivisionController extends BaseCrudController
 
     protected array $richTextFields = ['description', 'capabilities'];
 
+    /** What only group-wide staff may change: the address, order and visibility. */
+    private const GROUP_FIELDS = ['slug', 'sort_order', 'is_active', 'is_featured'];
+
     protected function rules(Request $request, ?Model $model = null): array
     {
+        if (DivisionScope::restricts($request->user()) && $model) {
+            $request->merge($model->only(self::GROUP_FIELDS));
+        }
+
         return [
             'name' => ['required', 'string', 'max:150'],
             'slug' => ['nullable', 'string', 'max:180', Rule::unique('divisions', 'slug')->ignore($model?->id)],
@@ -82,7 +89,7 @@ class DivisionController extends BaseCrudController
 
     protected function fields(?Model $record = null): array
     {
-        return [
+        $fields = [
             'name' => ['label' => 'Division name', 'required' => true, 'col' => 8, 'id' => 'division-name'],
             'sort_order' => ['label' => 'Order', 'input' => 'number', 'col' => 4, 'min' => 0,
                 'help' => 'Lower numbers appear first.'],
@@ -119,6 +126,10 @@ class DivisionController extends BaseCrudController
             'is_active' => ['type' => 'checkbox', 'label' => 'Published', 'panel' => 'side',
                 'value' => $record?->exists ? $record->is_active : true],
         ];
+
+        return DivisionScope::restricts(auth()->user())
+            ? array_diff_key($fields, array_flip(self::GROUP_FIELDS))
+            : $fields;
     }
 
     /**

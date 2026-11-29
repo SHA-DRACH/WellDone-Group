@@ -3,16 +3,16 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Leadership & Team',
-        'subtitle' => 'The people accountable for delivery across our five divisions.',
+        'title' => site_text('leadership.leadership-team', 'Leadership & Team'),
+        'subtitle' => site_text('leadership.the-people-accountable-for-delivery-across-ou', 'The people accountable for delivery across our five divisions.'),
         'breadcrumbs' => ['About' => route('site.about'), 'Leadership' => null],
     ])
 
     <section class="section">
         <div class="container">
             <div class="section-title text-center">
-                <span class="eyebrow">Executive</span>
-                <h2>Group leadership</h2>
+                <span class="eyebrow">{{ site_text('leadership.executive', 'Executive') }}</span>
+                <h2>{{ site_text('leadership.group-leadership', 'Group leadership') }}</h2>
             </div>
 
             <div class="row g-4">
@@ -35,7 +35,7 @@
 
                             @if($member->bio)
                                 <details class="text-start mt-2">
-                                    <summary class="small fw-semibold text-primary" style="cursor:pointer;">Read full profile</summary>
+                                    <summary class="small fw-semibold text-primary" style="cursor:pointer;">{{ site_text('leadership.read-full-profile', 'Read full profile') }}</summary>
                                     <div class="prose small text-muted mt-2">{!! $member->bio !!}</div>
                                 </details>
                             @endif
@@ -60,7 +60,7 @@
                     <div class="col-12">
                         <div class="empty-state">
                             <i class="fa-solid fa-users"></i>
-                            <p>Leadership profiles have not been published yet.</p>
+                            <p>{{ site_text('leadership.leadership-profiles-have-not-been-published-y', 'Leadership profiles have not been published yet.') }}</p>
                         </div>
                     </div>
                 @endforelse
@@ -72,8 +72,8 @@
         <section class="section section--surface">
             <div class="container">
                 <div class="section-title text-center">
-                    <span class="eyebrow">Management</span>
-                    <h2>Functional leads</h2>
+                    <span class="eyebrow">{{ site_text('leadership.management', 'Management') }}</span>
+                    <h2>{{ site_text('leadership.functional-leads', 'Functional leads') }}</h2>
                 </div>
 
                 <div class="row g-4">
@@ -98,11 +98,11 @@
             <div class="cta-panel">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-8">
-                        <h2 class="h3">Want to join the team?</h2>
-                        <p>We recruit across all five divisions, and we promote from within.</p>
+                        <h2 class="h3">{{ site_text('leadership.want-to-join-the-team', 'Want to join the team?') }}</h2>
+                        <p>{{ site_text('leadership.we-recruit-across-all-five-divisions-and-we-p', 'We recruit across all five divisions, and we promote from within.') }}</p>
                     </div>
                     <div class="col-lg-4 text-lg-end">
-                        <a href="{{ route('site.careers.index') }}" class="btn btn-gold btn-lg">View open roles</a>
+                        <a href="{{ route('site.careers.index') }}" class="btn btn-gold btn-lg">{{ site_text('leadership.view-open-roles', 'View open roles') }}</a>
                     </div>
                 </div>
             </div>

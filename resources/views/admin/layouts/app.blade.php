@@ -14,7 +14,7 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
     @stack('head')
 </head>
-<body class="admin-body">
+<body class="admin-body" @include('partials.idle-attributes')>
 
     @include('admin.layouts.sidebar')
 

@@ -8,6 +8,7 @@
     "require": {
         "php": "^8.2",
         "anthropic-ai/sdk": "^0.40.0",
+        "chillerlan/php-qrcode": "^5.0",
         "intervention/image-laravel": "^4.1",
         "laravel/framework": "^12.0",
         "laravel/socialite": "^5.29",

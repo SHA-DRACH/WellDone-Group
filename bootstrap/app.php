@@ -2,8 +2,10 @@
 
 use App\Http\Middleware\EnsureCanAccessAdmin;
 use App\Http\Middleware\EnsurePasswordIsChanged;
+use App\Http\Middleware\EnsureTwoFactor;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\SetSecurityHeaders;
+use App\Http\Middleware\SignOutWhenIdle;
 use App\Http\Middleware\TrackPageView;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
@@ -48,7 +50,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             SetSecurityHeaders::class,
+            SignOutWhenIdle::class,
             EnsureUserIsActive::class,
+            // Before anything that lets a signed-in person act.
+            EnsureTwoFactor::class,
             // After the active check — a deactivated account should be shown
             // the door rather than a password form.
             EnsurePasswordIsChanged::class,

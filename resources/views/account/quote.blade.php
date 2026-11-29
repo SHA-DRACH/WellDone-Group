@@ -1,5 +1,9 @@
 @extends('account.layout')
 
+@section('title', 'Quotation request')
+@section('page-title', 'Quotation request')
+@section('page-subtitle', 'Details of your request and our reply.')
+
 @section('account-content')
 
     <div class="d-flex justify-content-between align-items-center mb-3">

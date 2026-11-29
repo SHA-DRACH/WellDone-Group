@@ -28,7 +28,7 @@
         </script>
     @endif
 </head>
-<body class="site-body @yield('body-class')">
+<body class="site-body @yield('body-class')" @include('partials.idle-attributes')>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     @if($notice = setting('system.maintenance_notice'))

@@ -74,6 +74,11 @@ class AppServiceProvider extends ServiceProvider
         // Ships the logo inside every branded email, rather than linking to it.
         Event::listen(MessageSending::class, EmbedBrandLogo::class);
 
+        // Each new sign-in has to pass its own two-step check.
+        Event::listen(\Illuminate\Auth\Events\Login::class, fn () => request()->hasSession()
+            ? request()->session()->forget([\App\Models\User::TWO_FACTOR_SESSION, 'security.last_activity'])
+            : null);
+
         // Catch N+1 queries and mass-assignment mistakes during development.
         Model::preventLazyLoading(! $this->app->isProduction());
         Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
@@ -102,6 +107,8 @@ class AppServiceProvider extends ServiceProvider
             'division-record' => \App\Models\DivisionRecord::class,
             'document-review' => \App\Models\DocumentReview::class,
             'staff-message' => \App\Models\StaffMessage::class,
+            'company-document' => \App\Models\CompanyDocument::class,
+            'registered-document' => \App\Models\RegisteredDocument::class,
             'employee-training' => \App\Models\EmployeeTraining::class,
             'employee-document' => \App\Models\EmployeeDocument::class,
             'payroll-run' => \App\Models\PayrollRun::class,

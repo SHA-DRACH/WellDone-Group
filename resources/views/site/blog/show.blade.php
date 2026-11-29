@@ -37,7 +37,7 @@
 
                     @if($blog->tags->isNotEmpty())
                         <div class="d-flex flex-wrap gap-2 align-items-center mt-4 pt-4 border-top">
-                            <span class="small text-muted me-1">Topics:</span>
+                            <span class="small text-muted me-1">{{ site_text('blog-show.topics', 'Topics:') }}</span>
                             @foreach($blog->tags as $tag)
                                 <a class="category-chip" href="{{ route('site.blog.index', ['tag' => $tag->slug]) }}">{{ $tag->name }}</a>
                             @endforeach
@@ -48,7 +48,7 @@
                     @php($shareUrl = urlencode(url()->current()))
                     @php($shareText = urlencode($blog->title))
                     <div class="d-flex flex-wrap gap-2 align-items-center mt-4">
-                        <span class="small text-muted me-1">Share:</span>
+                        <span class="small text-muted me-1">{{ site_text('blog-show.share', 'Share:') }}</span>
                         <a class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer"
                            href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" aria-label="Share on LinkedIn">
                             <i class="fa-brands fa-linkedin-in"></i>
@@ -98,14 +98,12 @@
                                     @endforeach
                                 </div>
                             @empty
-                                <p class="text-muted">No comments yet. Be the first to share your thoughts.</p>
+                                <p class="text-muted">{{ site_text('blog-show.no-comments-yet-be-the-first-to-share-your-th', 'No comments yet. Be the first to share your thoughts.') }}</p>
                             @endforelse
 
                             <div class="form-panel mt-4">
-                                <h3 class="h5 mb-3">Leave a comment</h3>
-                                <p class="small text-muted">
-                                    Comments are reviewed before they appear. Your email address is not published.
-                                </p>
+                                <h3 class="h5 mb-3">{{ site_text('blog-show.leave-a-comment', 'Leave a comment') }}</h3>
+                                <p class="small text-muted">{{ site_text('blog-show.comments-are-reviewed-before-they-appear-your', 'Comments are reviewed before they appear. Your email address is not published.') }}</p>
 
                                 <form method="POST" action="{{ route('site.blog.comments.store', $blog->slug) }}" class="row g-3">
                                     @csrf
@@ -135,7 +133,7 @@
                                     </div>
 
                                     <div class="col-12">
-                                        <button type="submit" class="btn btn-primary">Submit comment</button>
+                                        <button type="submit" class="btn btn-primary">{{ site_text('blog-show.submit-comment', 'Submit comment') }}</button>
                                     </div>
                                 </form>
                             </div>
@@ -145,7 +143,7 @@
 
                 <aside class="col-lg-4">
                     <div class="card-soft p-4 mb-4 position-sticky" style="top: 100px;">
-                        <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">Related articles</h2>
+                        <h2 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('blog-show.related-articles', 'Related articles') }}</h2>
 
                         @forelse($related as $post)
                             <article class="d-flex gap-3 {{ $loop->last ? '' : 'mb-3 pb-3 border-bottom' }}">
@@ -159,12 +157,10 @@
                                 </div>
                             </article>
                         @empty
-                            <p class="small text-muted mb-0">No related articles yet.</p>
+                            <p class="small text-muted mb-0">{{ site_text('blog-show.no-related-articles-yet', 'No related articles yet.') }}</p>
                         @endforelse
 
-                        <a href="{{ route('site.blog.index') }}" class="btn btn-outline-primary btn-sm w-100 mt-3">
-                            All articles
-                        </a>
+                        <a href="{{ route('site.blog.index') }}" class="btn btn-outline-primary btn-sm w-100 mt-3">{{ site_text('blog-show.all-articles', 'All articles') }}</a>
                     </div>
                 </aside>
             </div>

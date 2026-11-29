@@ -15,8 +15,8 @@
             </div>
         </div>
         <div class="d-flex gap-2">
-            <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Create an account</a>
-            <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm">Sign in</a>
+            <a href="{{ route('register') }}" class="btn btn-primary btn-sm">{{ site_text('auth-required.create-an-account', 'Create an account') }}</a>
+            <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm">{{ site_text('auth-required.sign-in', 'Sign in') }}</a>
         </div>
     </div>
 @else
@@ -24,7 +24,7 @@
         <div class="alert alert-warning d-flex flex-wrap align-items-center gap-3" role="status">
             <i class="fa-solid fa-triangle-exclamation fa-lg"></i>
             <div class="flex-grow-1">
-                <strong>Please confirm your email address first.</strong>
+                <strong>{{ site_text('auth-required.please-confirm-your-email-address-first', 'Please confirm your email address first.') }}</strong>
                 <div class="small">
                     We sent a link to {{ auth()->user()->email }}. You need to follow it
                     before you can {{ $what }}.
@@ -32,7 +32,7 @@
             </div>
             <form method="POST" action="{{ route('verification.resend') }}">
                 @csrf
-                <button type="submit" class="btn btn-warning btn-sm">Resend the link</button>
+                <button type="submit" class="btn btn-warning btn-sm">{{ site_text('auth-required.resend-the-link', 'Resend the link') }}</button>
             </form>
         </div>
     @endunless

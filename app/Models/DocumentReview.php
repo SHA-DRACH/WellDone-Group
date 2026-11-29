@@ -14,6 +14,7 @@ use Illuminate\Support\Str;
  */
 class DocumentReview extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use ScopedToDivision;
 
     public const STATUSES = ['pending', 'approved', 'changes_requested', 'rejected'];
@@ -123,9 +124,19 @@ class DocumentReview extends Model
         return self::CATEGORIES[$this->category] ?? Str::headline((string) $this->category);
     }
 
+    public function isWord(): bool
+    {
+        return strtolower(pathinfo($this->original_name, PATHINFO_EXTENSION)) === 'docx';
+    }
+
     /** PDFs and images open in the browser; other types download. */
     public function getPreviewableAttribute(): bool
     {
         return in_array(strtolower(pathinfo($this->original_name, PATHINFO_EXTENSION)), ['pdf', 'jpg', 'jpeg', 'png'], true);
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'file_path', 'disk' => 'local', 'kind' => 'Document for review', 'title' => (string) ($this->title)];
     }
 }

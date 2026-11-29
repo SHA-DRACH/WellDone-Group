@@ -36,6 +36,7 @@ export function initAssistant() {
         // in the accessibility tree but stuck at zero opacity.
         void panel.offsetHeight;
         panel.classList.add('is-open');
+        document.body.classList.add('assistant-open');
         toggle.setAttribute('aria-expanded', 'true');
         toggle.classList.add('is-active');
         input.focus();
@@ -43,6 +44,7 @@ export function initAssistant() {
 
     const close = () => {
         panel.classList.remove('is-open');
+        document.body.classList.remove('assistant-open');
         toggle.setAttribute('aria-expanded', 'false');
         toggle.classList.remove('is-active');
         toggle.focus();

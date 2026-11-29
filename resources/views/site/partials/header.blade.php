@@ -22,40 +22,21 @@
             </ul>
 
             <ul class="topbar-list">
-                <li><a href="{{ route('site.careers.index') }}">Careers</a></li>
-                <li><a href="{{ route('site.downloads.index') }}">Downloads</a></li>
-                <li><a href="{{ route('site.faqs') }}">FAQs</a></li>
+                <li><a href="{{ route('site.careers.index') }}">{{ site_text('header.careers', 'Careers') }}</a></li>
+                <li><a href="{{ route('site.downloads.index') }}">{{ site_text('header.downloads', 'Downloads') }}</a></li>
+                <li><a href="{{ route('site.faqs') }}">{{ site_text('header.faqs', 'FAQs') }}</a></li>
 
-                {{-- Signed-in users are linked to whichever home their role
-                     implies: clients to their account, staff to a dashboard. --}}
-                @auth
-                    <li>
-                        <a href="{{ \App\Support\Navigation::homeRouteFor(auth()->user()) }}" class="fw-semibold">
-                            <i class="fa-solid fa-{{ auth()->user()->isClient() ? 'circle-user' : 'gauge-high' }} me-1"></i>
-                            {{ auth()->user()->isClient() ? 'My Account' : 'My Dashboard' }}
-                        </a>
-                    </li>
-                    <li>
-                        <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                            @csrf
-                            <button type="submit" class="btn btn-link p-0 align-baseline text-decoration-none"
-                                    style="color: rgba(255,255,255,.82); font-size: inherit;">
-                                Sign out
-                            </button>
-                        </form>
-                    </li>
-                @else
+                {{-- Signed-in users have the named menu in the main bar. --}}
+                @guest
                     <li>
                         <a href="{{ route('login') }}" class="fw-semibold">
-                            <i class="fa-solid fa-right-to-bracket me-1"></i>Sign In
-                        </a>
+                            <i class="fa-solid fa-right-to-bracket me-1"></i>{{ site_text('header.sign-in', 'Sign In') }}</a>
                     </li>
                     <li>
                         <a href="{{ route('register') }}" class="fw-semibold">
-                            <i class="fa-solid fa-user-plus me-1"></i>Register
-                        </a>
+                            <i class="fa-solid fa-user-plus me-1"></i>{{ site_text('header.register', 'Register') }}</a>
                     </li>
-                @endauth
+                @endguest
                 @foreach(['facebook' => 'facebook-f', 'linkedin' => 'linkedin-in', 'twitter' => 'x-twitter', 'instagram' => 'instagram', 'youtube' => 'youtube'] as $key => $icon)
                     @if($url = setting("social.$key"))
                         <li>
@@ -82,10 +63,10 @@
                         <span>{{ setting('company.slogan') }}</span>
                     </span>
                 @else
-                    <span class="brand-mark" aria-hidden="true"><strong>WD</strong></span>
+                    <span class="brand-mark" aria-hidden="true"><strong>{{ site_text('header.wd', 'WD') }}</strong></span>
                     <span class="brand-text">
-                        <strong>WellDone Group</strong>
-                        <span>Incorporated</span>
+                        <strong>{{ site_text('header.welldone-group', 'WellDone Group') }}</strong>
+                        <span>{{ site_text('header.incorporated', 'Incorporated') }}</span>
                     </span>
                 @endif
             </a>
@@ -99,30 +80,27 @@
             <div class="collapse navbar-collapse" id="primaryNav">
                 <ul class="navbar-nav main-nav ms-auto align-items-lg-center">
                     <li class="nav-item">
-                        <a class="nav-link {{ active_when('site.home') }}" href="{{ route('site.home') }}">Home</a>
+                        <a class="nav-link {{ active_when('site.home') }}" href="{{ route('site.home') }}">{{ site_text('header.home', 'Home') }}</a>
                     </li>
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {{ active_when(['site.about', 'site.leadership', 'site.csr', 'site.certifications']) }}"
-                           href="{{ route('site.about') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            About
-                        </a>
+                        <a class="nav-link dropdown-toggle {{ active_when(['site.about', 'site.brochure', 'site.leadership', 'site.csr', 'site.certifications']) }}"
+                           href="{{ route('site.about') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ site_text('header.about', 'About') }}</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="{{ route('site.about') }}">Company Overview</a></li>
-                            <li><a class="dropdown-item" href="{{ route('site.leadership') }}">Leadership &amp; Team</a></li>
-                            <li><a class="dropdown-item" href="{{ route('site.csr') }}">Corporate Responsibility</a></li>
-                            <li><a class="dropdown-item" href="{{ route('site.certifications') }}">Certifications</a></li>
+                            <li><a class="dropdown-item" href="{{ route('site.about') }}">{{ site_text('header.company-overview', 'Company Overview') }}</a></li>
+                            <li><a class="dropdown-item" href="{{ route('site.brochure') }}">{{ site_text('header.company-brochure', 'Company Brochure') }}</a></li>
+                            <li><a class="dropdown-item" href="{{ route('site.leadership') }}">{{ site_text('header.leadership-team', 'Leadership & Team') }}</a></li>
+                            <li><a class="dropdown-item" href="{{ route('site.csr') }}">{{ site_text('header.corporate-responsibility', 'Corporate Responsibility') }}</a></li>
+                            <li><a class="dropdown-item" href="{{ route('site.certifications') }}">{{ site_text('header.certifications', 'Certifications') }}</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item" href="{{ route('site.gallery.index') }}">Gallery</a></li>
+                            <li><a class="dropdown-item" href="{{ route('site.gallery.index') }}">{{ site_text('header.gallery', 'Gallery') }}</a></li>
                         </ul>
                     </li>
 
                     {{-- Mega menu: one column per division, populated from the database --}}
                     <li class="nav-item dropdown has-megamenu">
                         <a class="nav-link dropdown-toggle {{ active_when(['site.divisions.*', 'site.services.*']) }}"
-                           href="{{ route('site.divisions.index') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Divisions
-                        </a>
+                           href="{{ route('site.divisions.index') }}" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ site_text('header.divisions', 'Divisions') }}</a>
 
                         <div class="dropdown-menu megamenu">
                             <div class="megamenu-inner">
@@ -145,8 +123,7 @@
                                                             </li>
                                                         @endforeach
                                                     </ul>
-                                                    <a class="small fw-semibold" href="{{ route('site.divisions.show', $division->slug) }}">
-                                                        View division <i class="fa-solid fa-arrow-right-long ms-1"></i>
+                                                    <a class="small fw-semibold" href="{{ route('site.divisions.show', $division->slug) }}">{{ site_text('header.view-division', 'View division') }} <i class="fa-solid fa-arrow-right-long ms-1"></i>
                                                     </a>
                                                 </div>
                                             @endforeach
@@ -156,12 +133,10 @@
                                     <div class="col-lg-3">
                                         <div class="megamenu-promo d-flex flex-column justify-content-between">
                                             <div>
-                                                <h4>Need a quotation?</h4>
-                                                <p>Select the services you need and tell us about your project. We reply with a written quotation.</p>
+                                                <h4>{{ site_text('header.need-a-quotation', 'Need a quotation?') }}</h4>
+                                                <p>{{ site_text('header.select-the-services-you-need-and-tell-us-abou', 'Select the services you need and tell us about your project. We reply with a written quotation.') }}</p>
                                             </div>
-                                            <a href="{{ route('site.quote.create') }}" class="btn btn-gold btn-sm w-100">
-                                                Request a Quote
-                                            </a>
+                                            <a href="{{ route('site.quote.create') }}" class="btn btn-gold btn-sm w-100">{{ site_text('header.request-a-quote', 'Request a Quote') }}</a>
                                         </div>
                                     </div>
                                 </div>
@@ -170,19 +145,18 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link {{ active_when('site.projects.*') }}" href="{{ route('site.projects.index') }}">Projects</a>
+                        <a class="nav-link {{ active_when('site.projects.*') }}" href="{{ route('site.projects.index') }}">{{ site_text('header.projects', 'Projects') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ active_when('site.blog.*') }}" href="{{ route('site.blog.index') }}">News</a>
+                        <a class="nav-link {{ active_when('site.blog.*') }}" href="{{ route('site.blog.index') }}">{{ site_text('header.news', 'News') }}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ active_when('site.contact*') }}" href="{{ route('site.contact') }}">Contact</a>
+                        <a class="nav-link {{ active_when('site.contact*') }}" href="{{ route('site.contact') }}">{{ site_text('header.contact', 'Contact') }}</a>
                     </li>
 
                     <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
-                        <a class="btn btn-primary w-100" href="{{ route('site.quote.create') }}">
-                            <i class="fa-solid fa-file-invoice me-2"></i>Request a Quote
-                        </a>
+                        <a class="btn btn-primary w-100 text-nowrap" href="{{ route('site.quote.create') }}">
+                            <i class="fa-solid fa-file-invoice me-2"></i>{{ site_text('header.request-a-quote', 'Request a Quote') }}</a>
                     </li>
 
                     {{-- The top bar carries the staff link on desktop, but it
@@ -191,23 +165,40 @@
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
                         @auth
                             @php($home = \App\Support\Navigation::homeRouteFor(auth()->user()))
-                            @php($icon = auth()->user()->isClient() ? 'circle-user' : 'gauge-high')
                             @php($label = auth()->user()->isClient() ? 'My Account' : 'My Dashboard')
 
-                            <a class="btn btn-outline-primary w-100 d-lg-none" href="{{ $home }}">
-                                <i class="fa-solid fa-{{ $icon }} me-2"></i>{{ $label }}
+                            <a class="btn btn-outline-primary w-100 d-lg-none mb-2" href="{{ $home }}">
+                                <i class="fa-solid fa-gauge-high me-2"></i>{{ $label }}
                             </a>
-                            <a class="btn btn-outline-primary d-none d-lg-inline-flex" href="{{ $home }}"
-                               data-bs-toggle="tooltip" title="{{ $label }}" aria-label="{{ $label }}">
-                                <i class="fa-solid fa-{{ $icon }}"></i>
-                            </a>
+                            <form method="POST" action="{{ route('logout') }}" class="d-lg-none">
+                                @csrf
+                                <button type="submit" class="btn btn-outline-secondary w-100">
+                                    <i class="fa-solid fa-right-from-bracket me-2"></i>{{ site_text('header.sign-out', 'Sign out') }}</button>
+                            </form>
+
+                            {{-- Named and with a picture: a bare icon gave no clue what it was. --}}
+                            <div class="dropdown d-none d-lg-block">
+                                <button class="user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <img src="{{ auth()->user()->avatar_url }}" alt="" width="32" height="32">
+                                    <span>{{ \Illuminate\Support\Str::before(auth()->user()->name.' ', ' ') }}</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="{{ $home }}"><i class="fa-solid fa-gauge-high me-2"></i>{{ $label }}</a></li>
+                                    <li><a class="dropdown-item" href="{{ route('two-factor.settings') }}"><i class="fa-solid fa-shield-halved me-2"></i>{{ site_text('header.two-step-sign-in', 'Two-step sign-in') }}</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="POST" action="{{ route('logout') }}">
+                                            @csrf
+                                            <button type="submit" class="dropdown-item text-danger"><i class="fa-solid fa-right-from-bracket me-2"></i>{{ site_text('header.sign-out', 'Sign out') }}</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
                         @else
                             <a class="btn btn-outline-primary w-100 d-lg-none mb-2" href="{{ route('login') }}">
-                                <i class="fa-solid fa-right-to-bracket me-2"></i>Sign In
-                            </a>
+                                <i class="fa-solid fa-right-to-bracket me-2"></i>{{ site_text('header.sign-in', 'Sign In') }}</a>
                             <a class="btn btn-primary w-100 d-lg-none" href="{{ route('register') }}">
-                                <i class="fa-solid fa-user-plus me-2"></i>Create an account
-                            </a>
+                                <i class="fa-solid fa-user-plus me-2"></i>{{ site_text('header.create-an-account', 'Create an account') }}</a>
                             <a class="btn btn-outline-primary d-none d-lg-inline-flex" href="{{ route('login') }}"
                                data-bs-toggle="tooltip" title="Sign in or create an account" aria-label="Sign in">
                                 <i class="fa-solid fa-right-to-bracket"></i>

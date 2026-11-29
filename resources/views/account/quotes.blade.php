@@ -1,5 +1,9 @@
 @extends('account.layout')
 
+@section('title', 'My Requests')
+@section('page-title', 'My Requests')
+@section('page-subtitle', 'Quotation requests you have sent, and where each one stands.')
+
 @section('account-content')
 
     <div class="card-soft p-4">

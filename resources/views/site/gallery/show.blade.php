@@ -26,7 +26,7 @@
                     <div class="col-12">
                         <div class="empty-state">
                             <i class="fa-regular fa-image"></i>
-                            <p>No photographs have been added to this gallery yet.</p>
+                            <p>{{ site_text('gallery-show.no-photographs-have-been-added-to-this-galler', 'No photographs have been added to this gallery yet.') }}</p>
                         </div>
                     </div>
                 @endforelse
@@ -37,7 +37,7 @@
     @if($others->isNotEmpty())
         <section class="section section--surface section--tight">
             <div class="container">
-                <h2 class="h5 mb-4">Other galleries</h2>
+                <h2 class="h5 mb-4">{{ site_text('gallery-show.other-galleries', 'Other galleries') }}</h2>
                 <div class="row g-3">
                     @foreach($others as $other)
                         <div class="col-6 col-lg-3">

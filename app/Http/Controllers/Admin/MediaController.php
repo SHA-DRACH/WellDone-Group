@@ -98,7 +98,7 @@ class MediaController extends Controller
 
             $isImage
                 ? $this->uploader->image($file, 'library', 2000)
-                : $this->uploader->document($file, 'library');
+                : \App\Models\RegisteredDocument::register('public', $this->uploader->document($file, 'library'), 'Media library file', $file->getClientOriginalName());
         }
 
         return redirect()

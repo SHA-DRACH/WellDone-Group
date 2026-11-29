@@ -1,5 +1,14 @@
 @extends('account.layout')
 
+@section('title', 'Dashboard')
+@section('page-title', 'Welcome, '.\Illuminate\Support\Str::before(auth()->user()->name.' ', ' '))
+@section('page-subtitle', 'Your requests, applications and enquiries in one place.')
+
+@section('page-actions')
+    <a href="{{ route('site.quote.create') }}" class="btn btn-primary"><i class="fa-solid fa-plus me-2"></i>New quotation request</a>
+    <a href="{{ route('site.contact') }}" class="btn btn-outline-primary"><i class="fa-solid fa-envelope me-2"></i>Send an enquiry</a>
+@endsection
+
 @section('account-content')
 
     <div class="row g-3 mb-4">

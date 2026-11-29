@@ -3,11 +3,8 @@
 @section('title', 'Create an account')
 
 @section('content')
-    <h1 class="h4 mb-1">Create your account</h1>
-    <p class="text-muted small mb-4">
-        An account lets you request a quotation, apply for vacancies, and follow
-        everything you have sent us in one place.
-    </p>
+    <h1 class="h4 mb-1">{{ site_text('auth-register.create-your-account', 'Create your account') }}</h1>
+    <p class="text-muted small mb-4">{{ site_text('auth-register.an-account-lets-you-request-a-quotation-apply', 'An account lets you request a quotation, apply for vacancies, and follow everything you have sent us in one place.') }}</p>
 
     <form method="POST" action="{{ route('register') }}" novalidate>
         @csrf
@@ -66,28 +63,24 @@
             <input class="form-check-input @error('terms') is-invalid @enderror" type="checkbox"
                    name="terms" id="terms" value="1" required @checked(old('terms'))>
             <label class="form-check-label small" for="terms">
-                I agree to the <a href="{{ route('site.terms') }}" target="_blank" rel="noopener">terms of use</a>
-                and <a href="{{ route('site.privacy') }}" target="_blank" rel="noopener">privacy policy</a>.
+                I agree to the <a href="{{ route('site.terms') }}" target="_blank" rel="noopener">{{ site_text('auth-register.terms-of-use', 'terms of use') }}</a>
+                and <a href="{{ route('site.privacy') }}" target="_blank" rel="noopener">{{ site_text('auth-register.privacy-policy', 'privacy policy') }}</a>.
                 <span class="required-mark">*</span>
             </label>
             @error('terms')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
 
         <button type="submit" class="btn btn-primary w-100 btn-lg">
-            <i class="fa-solid fa-user-plus me-2"></i>Create account
-        </button>
+            <i class="fa-solid fa-user-plus me-2"></i>{{ site_text('auth-register.create-account', 'Create account') }}</button>
     </form>
 
     @include('auth.partials.google-button', ['label' => 'Sign up with Google'])
 
     <p class="text-center small mt-4 mb-0">
-        Already registered? <a href="{{ route('login') }}">Sign in</a>
+        Already registered? <a href="{{ route('login') }}">{{ site_text('auth-register.sign-in', 'Sign in') }}</a>
     </p>
 
     <hr class="my-4">
 
-    <p class="text-muted text-center mb-0" style="font-size:.78rem;">
-        This form is for clients and job applicants. Staff accounts are created
-        by an administrator.
-    </p>
+    <p class="text-muted text-center mb-0" style="font-size:.78rem;">{{ site_text('auth-register.this-form-is-for-clients-and-job-applicants-s', 'This form is for clients and job applicants. Staff accounts are created by an administrator.') }}</p>
 @endsection

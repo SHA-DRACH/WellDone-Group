@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Gallery',
-        'subtitle' => 'Our teams and equipment at work across Liberia.',
+        'title' => site_text('gallery.gallery', 'Gallery'),
+        'subtitle' => site_text('gallery.our-teams-and-equipment-at-work-across-liberi', 'Our teams and equipment at work across Liberia.'),
         'breadcrumbs' => ['Gallery' => null],
     ])
 
@@ -39,7 +39,7 @@
                     <div class="col-12">
                         <div class="empty-state">
                             <i class="fa-regular fa-images"></i>
-                            <p>No galleries have been published yet.</p>
+                            <p>{{ site_text('gallery.no-galleries-have-been-published-yet', 'No galleries have been published yet.') }}</p>
                         </div>
                     </div>
                 @endforelse

@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class StaffMessage extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     /** File types that may be attached, by extension. */
     public const FILE_TYPES = 'pdf,doc,docx,xls,xlsx,jpg,jpeg,png,zip';
 
@@ -65,5 +66,10 @@ class StaffMessage extends Model
     {
         return $this->hasAttachment()
             && in_array(strtolower(pathinfo((string) $this->original_name, PATHINFO_EXTENSION)), ['pdf', 'jpg', 'jpeg', 'png'], true);
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'file_path', 'disk' => 'local', 'kind' => 'Message attachment', 'title' => (string) ($this->original_name ?: $this->subject)];
     }
 }

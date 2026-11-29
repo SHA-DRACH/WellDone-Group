@@ -235,6 +235,21 @@ class UserController extends Controller
             : "{$user->name}'s account has been deactivated.");
     }
 
+    /** For somebody who has lost their phone and their recovery codes. */
+    public function resetTwoFactor(User $user): RedirectResponse
+    {
+        $this->authorize('resetTwoFactor', $user);
+
+        $user->clearTwoFactor();
+
+        activity('security')->performedOn($user)->causedBy($this->user())->event('two-factor-reset')
+            ->log('Reset two-step sign-in for '.$user->name);
+
+        $user->notify(new \App\Notifications\TwoFactorReset($this->user()->name));
+
+        return back()->with('success', "Two-step sign-in reset for {$user->name}. They set it up again at their next sign-in.");
+    }
+
     // ------------------------------------------------------------------
 
     protected function rules(Request $request, ?User $user): array

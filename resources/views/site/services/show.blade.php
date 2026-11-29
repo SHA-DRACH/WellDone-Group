@@ -26,7 +26,7 @@
                     </div>
 
                     @if($service->features)
-                        <h2 class="h4 mt-5 mb-3">What's included</h2>
+                        <h2 class="h4 mt-5 mb-3">{{ site_text('services-show.what-s-included', 'What\'s included') }}</h2>
                         <div class="row g-3">
                             @foreach($service->features as $feature)
                                 <div class="col-sm-6">
@@ -43,21 +43,15 @@
                 <div class="col-lg-4">
                     <div class="card-soft p-4 mb-4">
                         <span class="icon-badge mb-3"><i class="{{ $service->icon }}" aria-hidden="true"></i></span>
-                        <h2 class="h5">Request this service</h2>
-                        <p class="small text-muted">
-                            Tell us what you need and we will respond with a written quotation.
-                        </p>
-                        <a href="{{ route('site.quote.create', ['service' => $service->id]) }}" class="btn btn-primary w-100 mb-2">
-                            Request a Quote
-                        </a>
-                        <a href="{{ route('site.contact') }}" class="btn btn-outline-primary w-100">Ask a question</a>
+                        <h2 class="h5">{{ site_text('services-show.request-this-service', 'Request this service') }}</h2>
+                        <p class="small text-muted">{{ site_text('services-show.tell-us-what-you-need-and-we-will-respond-wit', 'Tell us what you need and we will respond with a written quotation.') }}</p>
+                        <a href="{{ route('site.quote.create', ['service' => $service->id]) }}" class="btn btn-primary w-100 mb-2">{{ site_text('services-show.request-a-quote', 'Request a Quote') }}</a>
+                        <a href="{{ route('site.contact') }}" class="btn btn-outline-primary w-100">{{ site_text('services-show.ask-a-question', 'Ask a question') }}</a>
                     </div>
 
                     @if($related->isNotEmpty())
                         <div class="card-soft p-4">
-                            <h3 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">
-                                Related services
-                            </h3>
+                            <h3 class="h6 text-uppercase text-muted mb-3" style="letter-spacing:.1em;">{{ site_text('services-show.related-services', 'Related services') }}</h3>
                             <ul class="list-unstyled mb-0">
                                 @foreach($related as $item)
                                     <li class="mb-2 pb-2 border-bottom">

@@ -32,7 +32,7 @@ class SettingController extends Controller
 
         // Finance figures are edited from the finance module, by finance.
         $groups = Setting::query()
-            ->where('group', '!=', 'finance')
+            ->whereNotIn('group', ['finance', 'text'])
             ->orderBy('sort_order')
             ->get()
             ->groupBy('group');
@@ -51,7 +51,7 @@ class SettingController extends Controller
     public function update(Request $request, string $group): RedirectResponse
     {
         abort_unless(auth()->user()->can('settings.update'), 403);
-        abort_if($group === 'finance', 404);
+        abort_if(in_array($group, ['finance', 'text'], true), 404);
 
         $rows = Setting::query()->where('group', $group)->get();
 
@@ -84,7 +84,9 @@ class SettingController extends Controller
         $field = $row->key;
 
         if ($request->boolean('remove_'.$field)) {
-            $this->uploader->deleteFrom('public', $row->value);
+            if (! str_starts_with((string) $row->value, '/')) {
+                $this->uploader->deleteFrom('public', $row->value);
+            }
             $row->update(['value' => null]);
 
             return;
@@ -109,6 +111,10 @@ class SettingController extends Controller
         }
 
         $row->update(['value' => $path]);
+
+        if (! $isImage) {
+            \App\Models\RegisteredDocument::register('public', $path, 'Website file', $row->label, $row);
+        }
     }
 
     /** An uploaded MP4, held to the 30-second to one-minute limit. */

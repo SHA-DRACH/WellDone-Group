@@ -3,7 +3,7 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Corporate Social Responsibility',
+        'title' => site_text('csr.corporate-social-responsibility', 'Corporate Social Responsibility'),
         'subtitle' => setting('company.csr_statement'),
         'breadcrumbs' => ['About' => route('site.about'), 'Responsibility' => null],
     ])
@@ -47,7 +47,7 @@
                     <div class="col-12">
                         <div class="empty-state">
                             <i class="fa-solid fa-hand-holding-heart"></i>
-                            <p>CSR initiatives have not been published yet.</p>
+                            <p>{{ site_text('csr.csr-initiatives-have-not-been-published-yet', 'CSR initiatives have not been published yet.') }}</p>
                         </div>
                     </div>
                 @endforelse

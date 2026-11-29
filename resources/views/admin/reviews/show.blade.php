@@ -62,6 +62,7 @@
                     <h2 class="h6 mb-0">Details</h2>
                     <span class="badge bg-{{ $review->status_colour }}-subtle text-{{ $review->status_colour }} fs-6">{{ $review->status_label }}</span>
                 </div>
+                <div class="mb-3">@include('partials.doc-id', ['model' => $review])</div>
                 <dl class="row small mb-0">
                     <dt class="col-5 text-muted fw-normal">Type</dt><dd class="col-7">{{ $review->category_label }}</dd>
                     <dt class="col-5 text-muted fw-normal">Division</dt><dd class="col-7">{{ $review->division?->name ?? '—' }}</dd>
@@ -76,6 +77,17 @@
                     <div class="small" style="white-space: pre-line;">{{ $review->notes }}</div>
                 @endif
             </div>
+
+            @php($entry = $review->registeredDocument()->first())
+            @if($entry?->isVerified())
+                <div class="card-soft p-4 mb-4 text-center">
+                    <img src="{{ \App\Support\Qr::dataUri($entry->verify_url) }}" alt="QR code" width="130" height="130">
+                    <div class="small text-muted my-2">Scan to confirm this document is verified.</div>
+                    @if($review->isWord())
+                        <a class="btn btn-sm btn-outline-primary w-100" href="{{ route('admin.reviews.verified-copy', $review) }}"><i class="fa-solid fa-qrcode me-2"></i>Word copy with QR code</a>
+                    @endif
+                </div>
+            @endif
 
             @unless($review->isPending())
                 <div class="card-soft p-4 mb-4 border-start border-4 border-{{ $review->status_colour }}">

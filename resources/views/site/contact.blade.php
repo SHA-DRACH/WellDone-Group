@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Contact Us',
-        'subtitle' => 'Call, email or send us a message — we will route your enquiry to the right division.',
+        'title' => site_text('contact.contact-us', 'Contact Us'),
+        'subtitle' => site_text('contact.call-email-or-send-us-a-message-we-will-route', 'Call, email or send us a message — we will route your enquiry to the right division.'),
         'breadcrumbs' => ['Contact' => null],
     ])
 
@@ -14,7 +14,7 @@
                 <div class="col-md-6 col-lg-3">
                     <div class="card-soft p-4 h-100 text-center">
                         <span class="icon-badge mx-auto mb-3"><i class="fa-solid fa-location-dot"></i></span>
-                        <h2 class="h6">Visit us</h2>
+                        <h2 class="h6">{{ site_text('contact.visit-us', 'Visit us') }}</h2>
                         <p class="small text-muted mb-0">
                             {{ setting('contact.address_line1') }}<br>
                             @if(setting('contact.address_line2')){{ setting('contact.address_line2') }}<br>@endif
@@ -26,7 +26,7 @@
                 <div class="col-md-6 col-lg-3">
                     <div class="card-soft p-4 h-100 text-center">
                         <span class="icon-badge mx-auto mb-3"><i class="fa-solid fa-phone"></i></span>
-                        <h2 class="h6">Call us</h2>
+                        <h2 class="h6">{{ site_text('contact.call-us', 'Call us') }}</h2>
                         <p class="small text-muted mb-0">
                             @if($p = setting('contact.phone_primary'))
                                 <a href="tel:{{ preg_replace('/[^\d+]/', '', $p) }}">{{ $p }}</a><br>
@@ -41,7 +41,7 @@
                 <div class="col-md-6 col-lg-3">
                     <div class="card-soft p-4 h-100 text-center">
                         <span class="icon-badge mx-auto mb-3"><i class="fa-solid fa-envelope"></i></span>
-                        <h2 class="h6">Email us</h2>
+                        <h2 class="h6">{{ site_text('contact.email-us', 'Email us') }}</h2>
                         <p class="small text-muted mb-0">
                             <a href="mailto:{{ setting('contact.email_general') }}">{{ setting('contact.email_general') }}</a><br>
                             <a href="mailto:{{ setting('contact.email_sales') }}">{{ setting('contact.email_sales') }}</a>
@@ -52,7 +52,7 @@
                 <div class="col-md-6 col-lg-3">
                     <div class="card-soft p-4 h-100 text-center">
                         <span class="icon-badge mx-auto mb-3"><i class="fa-regular fa-clock"></i></span>
-                        <h2 class="h6">Office hours</h2>
+                        <h2 class="h6">{{ site_text('contact.office-hours', 'Office hours') }}</h2>
                         <p class="small text-muted mb-0">{!! nl2br(e(setting('contact.office_hours'))) !!}</p>
                     </div>
                 </div>
@@ -63,11 +63,11 @@
                     @include('site.partials.auth-required', ['what' => 'send an enquiry'])
 
                     <div class="form-panel">
-                        <h2 class="h4 mb-1">Send us a message</h2>
+                        <h2 class="h4 mb-1">{{ site_text('contact.send-us-a-message', 'Send us a message') }}</h2>
                         <p class="text-muted small mb-4">
                             Fields marked <span class="required-mark">*</span> are required.
                             For a formal quotation, please use the
-                            <a href="{{ route('site.quote.create') }}">Request a Quote</a> form instead.
+                            <a href="{{ route('site.quote.create') }}">{{ site_text('contact.request-a-quote', 'Request a Quote') }}</a> form instead.
                         </p>
 
                         <form method="POST" action="{{ route('site.contact.store') }}" class="row g-3" novalidate>
@@ -147,8 +147,7 @@
 
                             <div class="col-12">
                                 <button type="submit" class="btn btn-primary btn-lg">
-                                    <i class="fa-solid fa-paper-plane me-2"></i>Send message
-                                </button>
+                                    <i class="fa-solid fa-paper-plane me-2"></i>{{ site_text('contact.send-message', 'Send message') }}</button>
                             </div>
                         </form>
                     </div>
@@ -170,12 +169,8 @@
                                 {{ setting('contact.city') }}, {{ setting('contact.country') }}
                             </p>
                             <a class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer"
-                               href="https://www.google.com/maps/search/?api=1&query={{ setting('contact.latitude') }},{{ setting('contact.longitude') }}">
-                                Open in Google Maps
-                            </a>
-                            <p class="text-muted mt-3 mb-0" style="font-size:.75rem;">
-                                An embedded map appears here once a Maps embed URL is set in the CMS.
-                            </p>
+                               href="https://www.google.com/maps/search/?api=1&query={{ setting('contact.latitude') }},{{ setting('contact.longitude') }}">{{ site_text('contact.open-in-google-maps', 'Open in Google Maps') }}</a>
+                            <p class="text-muted mt-3 mb-0" style="font-size:.75rem;">{{ site_text('contact.an-embedded-map-appears-here-once-a-maps-embe', 'An embedded map appears here once a Maps embed URL is set in the CMS.') }}</p>
                         </div>
                     @endif
 
@@ -187,15 +182,15 @@
                                 <i class="fa-brands fa-whatsapp"></i>
                             </span>
                             <span>
-                                <strong class="d-block">Chat on WhatsApp</strong>
-                                <small class="text-muted">Quickest route to a reply during office hours</small>
+                                <strong class="d-block">{{ site_text('contact.chat-on-whatsapp', 'Chat on WhatsApp') }}</strong>
+                                <small class="text-muted">{{ site_text('contact.quickest-route-to-a-reply-during-office-hours', 'Quickest route to a reply during office hours') }}</small>
                             </span>
                         </a>
                     @endif
 
                     @if($faqs->isNotEmpty())
                         <div class="card-soft p-4">
-                            <h2 class="h6 mb-3">Common questions</h2>
+                            <h2 class="h6 mb-3">{{ site_text('contact.common-questions', 'Common questions') }}</h2>
                             <div class="accordion accordion-flush" id="contactFaqs">
                                 @foreach($faqs as $faq)
                                     <div class="accordion-item">
@@ -211,7 +206,7 @@
                                     </div>
                                 @endforeach
                             </div>
-                            <a href="{{ route('site.faqs') }}" class="small fw-semibold">All FAQs <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
+                            <a href="{{ route('site.faqs') }}" class="small fw-semibold">{{ site_text('contact.all-faqs', 'All FAQs') }} <i class="fa-solid fa-arrow-right-long ms-1"></i></a>
                         </div>
                     @endif
                 </div>

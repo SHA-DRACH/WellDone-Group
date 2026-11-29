@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Frequently Asked Questions',
-        'subtitle' => 'Answers to the questions we are asked most often.',
+        'title' => site_text('faqs.frequently-asked-questions', 'Frequently Asked Questions'),
+        'subtitle' => site_text('faqs.answers-to-the-questions-we-are-asked-most-of', 'Answers to the questions we are asked most often.'),
         'breadcrumbs' => ['FAQs' => null],
     ])
 
@@ -38,18 +38,18 @@
                     @empty
                         <div class="empty-state">
                             <i class="fa-regular fa-circle-question"></i>
-                            <p>No questions have been published yet.</p>
+                            <p>{{ site_text('faqs.no-questions-have-been-published-yet', 'No questions have been published yet.') }}</p>
                         </div>
                     @endforelse
 
                     <div class="cta-panel mt-5">
                         <div class="row align-items-center g-4">
                             <div class="col-lg-8">
-                                <h2 class="h4">Still have a question?</h2>
-                                <p>Our team is happy to help — get in touch and we will come back to you.</p>
+                                <h2 class="h4">{{ site_text('faqs.still-have-a-question', 'Still have a question?') }}</h2>
+                                <p>{{ site_text('faqs.our-team-is-happy-to-help-get-in-touch-and-we', 'Our team is happy to help — get in touch and we will come back to you.') }}</p>
                             </div>
                             <div class="col-lg-4 text-lg-end">
-                                <a href="{{ route('site.contact') }}" class="btn btn-gold">Contact us</a>
+                                <a href="{{ route('site.contact') }}" class="btn btn-gold">{{ site_text('faqs.contact-us', 'Contact us') }}</a>
                             </div>
                         </div>
                     </div>

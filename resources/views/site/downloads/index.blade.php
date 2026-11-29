@@ -3,8 +3,8 @@
 @section('content')
 
     @include('site.partials.page-header', [
-        'title' => 'Downloads',
-        'subtitle' => 'Company profile, capability statements, catalogues and technical documents.',
+        'title' => site_text('downloads.downloads', 'Downloads'),
+        'subtitle' => site_text('downloads.company-profile-capability-statements-catalog', 'Company profile, capability statements, catalogues and technical documents.'),
         'breadcrumbs' => ['Downloads' => null],
     ])
 
@@ -39,8 +39,7 @@
 
                                     <a href="{{ route('site.downloads.get', $download->slug) }}"
                                        class="btn btn-outline-primary btn-sm mt-auto">
-                                        <i class="fa-solid fa-download me-2"></i>Download
-                                    </a>
+                                        <i class="fa-solid fa-download me-2"></i>{{ site_text('downloads.download', 'Download') }}</a>
                                 </article>
                             </div>
                         @endforeach
@@ -49,9 +48,9 @@
             @empty
                 <div class="empty-state">
                     <i class="fa-solid fa-folder-open"></i>
-                    <p>No documents are available for download yet.</p>
+                    <p>{{ site_text('downloads.no-documents-are-available-for-download-yet', 'No documents are available for download yet.') }}</p>
                     <p class="small">
-                        Need something specific? <a href="{{ route('site.contact') }}">Ask us</a> and we will send it over.
+                        Need something specific? <a href="{{ route('site.contact') }}">{{ site_text('downloads.ask-us', 'Ask us') }}</a> and we will send it over.
                     </p>
                 </div>
             @endforelse

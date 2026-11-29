@@ -22,8 +22,7 @@
 
         <p class="mb-3">{{ \Illuminate\Support\Str::limit($post->excerpt, 140) }}</p>
 
-        <a class="fw-semibold mt-auto align-self-start" href="{{ $post->url }}">
-            Read article <i class="fa-solid fa-arrow-right-long ms-1"></i>
+        <a class="fw-semibold mt-auto align-self-start" href="{{ $post->url }}">{{ site_text('post-card.read-article', 'Read article') }} <i class="fa-solid fa-arrow-right-long ms-1"></i>
         </a>
     </div>
 </article>

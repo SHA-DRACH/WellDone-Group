@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Storage;
  */
 class QuoteRequestFile extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use HasFactory;
 
     protected $fillable = ['quote_request_id', 'path', 'original_name', 'mime_type', 'size'];
@@ -44,5 +45,10 @@ class QuoteRequestFile extends Model
         }
 
         return round($bytes, $i === 0 ? 0 : 1).' '.$units[$i];
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'path', 'disk' => 'local', 'kind' => 'Quotation attachment', 'title' => (string) ($this->original_name ?: 'Quotation attachment')];
     }
 }

@@ -28,6 +28,13 @@ Bootstrap 5 · Vite. Content comes from the October 2026 Company Profile.
 - **Staff messages**: CEO / MD send a message with optional document to a named
   staff member; everyone has an Inbox and can reply (`StaffMessageController`,
   `admin.inbox.*`).
+- **Sign-in security**: mandatory two-step sign-in for staff (`HasTwoFactor`,
+  `EnsureTwoFactor`), 30-minute idle sign-out (`SignOutWhenIdle`), ICT-created
+  Super Administrators (`SystemAdministratorController`). Tests turn mandatory
+  two-step off through `STAFF_TWO_FACTOR=false` in `phpunit.xml`.
+- **Documents**: `HasDocumentId` + `RegisteredDocument` (Document IDs, QR,
+  `/verify`), `CompanyDocument` + `App\Support\Word\Letterhead` (Word files).
+- **Website text**: `site_text('page.key', 'Original')`, edited in the panel.
 - Files for both live on the private disk and are served only after a policy
   check; emails link to them, never attach them.
 
@@ -84,9 +91,12 @@ Six leader accounts are created by `database/seeders/UserSeeder.php`, each on a
   (`DB_ENGINE`).
 - SSH: connect to the **account's own server IP** shown in cPanel → Manage
   Shell, port 21098. The shared hostname resolved to a different machine.
-- Updating the live site: `git pull`, `php artisan migrate --force`, then
+- Updating the live site: `git pull`, composer install, upload `public/build`,
+  `php artisan migrate --force`, then
   `php artisan optimize:clear && php artisan config:cache && php artisan
-  route:cache && php artisan view:cache`. Never `migrate:fresh` on live.
+  route:cache && php artisan view:cache`. Never `migrate:fresh`
+  on live, and do not re-run `RolePermissionSeeder` there: it resets roles edited
+  in the panel. Add new permissions with a migration instead.
 
 ## Local development (Windows / Laragon)
 
@@ -96,7 +106,7 @@ Six leader accounts are created by `database/seeders/UserSeeder.php`, each on a
 - First run: `composer install`, `npm install && npm run build`,
   `cp .env.example .env`, `php artisan key:generate`,
   `php artisan migrate --seed`, `php artisan storage:link`.
-- Tests: `php artisan test` (SQLite in memory; ~110 tests, all passing).
+- Tests: `php artisan test` (SQLite in memory; 133 tests).
 
 ## Open items
 
@@ -105,6 +115,8 @@ Six leader accounts are created by `database/seeders/UserSeeder.php`, each on a
   (see `docs/LAUNCH-AUDIT.md`).
 - Partners have no logos; Mamadou Camara's company name is unknown.
 - Mining Services and Trading & Investment have no division manager.
+- Brochure outside spread: the mission text is cut off, text overlaps a shape,
+  and it shows the Gmail address. Replace the PDF in Website Settings → Company.
 - Map coordinates still point to Sinkor, not Thinkers Village, Paynesville.
 - Confirm with Namecheap whether the free SSL renews after year one
   (fallback: Cloudflare free plan).

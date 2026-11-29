@@ -59,3 +59,14 @@ if (! function_exists('active_when')) {
         return request()->routeIs(...(array) $patterns) ? $class : '';
     }
 }
+
+if (! function_exists('site_text')) {
+    /**
+     * Wording on the public website that staff can change under
+     * Website Content -> Website Text. The second argument is the original.
+     */
+    function site_text(string $key, string $default): string
+    {
+        return (string) setting('text.'.$key, $default);
+    }
+}

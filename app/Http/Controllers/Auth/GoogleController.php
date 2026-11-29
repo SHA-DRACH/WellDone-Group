@@ -77,7 +77,8 @@ class GoogleController extends Controller
                 ->withErrors(['email' => 'This account has been deactivated. Please contact your administrator.']);
         }
 
-        Auth::login($user, remember: true);
+        // No "remember me": sessions end after a period of inactivity.
+        Auth::login($user);
         $request->session()->regenerate();
 
         $user->recordLogin($request->ip());

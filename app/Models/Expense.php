@@ -20,6 +20,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  */
 class Expense extends Model
 {
+    use \App\Models\Concerns\HasDocumentId;
     use LogsActivity;
     use ScopedToDivision;
     use SoftDeletes;
@@ -159,5 +160,10 @@ class Expense extends Model
     public function unassignedBelongsToGroup(): bool
     {
         return false;
+    }
+
+    public function documentDetails(): array
+    {
+        return ['column' => 'receipt_path', 'disk' => 'local', 'kind' => 'Expense receipt', 'title' => (string) ('Receipt '.$this->reference)];
     }
 }

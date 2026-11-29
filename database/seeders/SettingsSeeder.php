@@ -61,6 +61,10 @@ class SettingsSeeder extends Seeder
             ['key' => 'company.watermark_header', 'label' => 'Show logo watermark on page banners', 'value' => '1', 'type' => 'boolean'],
             ['key' => 'company.profile_pdf', 'label' => 'Company Profile (PDF)', 'value' => null, 'type' => 'file'],
 
+            ['key' => 'company.brochure_outside', 'label' => 'Brochure — Outside (PDF)', 'value' => '/brochure/outside.pdf', 'type' => 'file',
+                'description' => 'Shown on About → Company Brochure. Upload a new PDF to replace it.'],
+            ['key' => 'company.brochure_inside', 'label' => 'Brochure — Inside (PDF)', 'value' => '/brochure/inside.pdf', 'type' => 'file'],
+
             ['key' => 'company.about_short', 'label' => 'About — Short Introduction', 'type' => 'text',
                 'value' => 'Founded in 2025, WellDone Group Inc. is a diversified business corporation established under the laws of the Republic of Liberia, committed to delivering innovative, reliable, and sustainable business solutions across multiple sectors of the economy.'],
             ['key' => 'company.history', 'label' => 'Company History', 'type' => 'richtext',

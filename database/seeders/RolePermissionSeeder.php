@@ -22,16 +22,26 @@ class RolePermissionSeeder extends Seeder
     {
         App::make(PermissionRegistrar::class)->forgetCachedPermissions();
 
-        foreach (Permissions::all() as $permission) {
-            Permission::findOrCreate($permission, 'web');
-        }
+        // Written in bulk: findOrCreate and syncPermissions reload every
+        // permission on each call, which took seconds per run.
+        $have = Permission::query()->where('guard_name', 'web')->pluck('name')->all();
+        $now = now();
+
+        Permission::query()->insert(array_map(
+            fn (string $name) => ['name' => $name, 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now],
+            array_values(array_diff(array_unique(Permissions::all()), $have)),
+        ));
+
+        $ids = Permission::query()->where('guard_name', 'web')->pluck('id', 'name');
 
         foreach (Roles::all() as $roleName) {
             Role::findOrCreate($roleName, 'web');
         }
 
         foreach (Roles::permissionMatrix() as $roleName => $permissions) {
-            Role::findByName($roleName, 'web')->syncPermissions(array_unique($permissions));
+            Role::findByName($roleName, 'web')->permissions()->sync(
+                array_map(fn (string $name) => $ids[$name], array_values(array_unique($permissions))),
+            );
         }
 
         // The super administrator is authorised through a Gate::before hook in

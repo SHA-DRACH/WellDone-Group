@@ -182,6 +182,9 @@ final class Roles
                 Permissions::forModule('settings'),
                 Permissions::forModule('users'),
                 Permissions::forModule('activity'),
+                Permissions::forModule('company_documents'),
+                Permissions::forModule('document_register'),
+                Permissions::forModule('site_text'),
                 [$p::ANNOUNCEMENTS_VIEW, $p::ANNOUNCEMENTS_CREATE, $p::ANNOUNCEMENTS_UPDATE],
             ),
 
@@ -199,6 +202,8 @@ final class Roles
                 Permissions::forModule('division_records'),
                 Permissions::forModule('announcements'),
                 Permissions::forModule('hr_reports'),
+                Permissions::forModule('company_documents'),
+                Permissions::forModule('document_register'),
                 [
                     $p::DASHBOARD_VIEW, $p::ACTIVITY_VIEW, $p::USERS_VIEW, $p::MEDIA_VIEW,
                     $p::DIVISIONS_VIEW, $p::SERVICES_VIEW, $p::COMPANY_VIEW,
@@ -224,6 +229,7 @@ final class Roles
             self::STRATEGY_DIRECTOR => array_merge(
                 Permissions::forModule('clients'),
                 Permissions::forModule('partners'),
+                Permissions::forModule('company_documents'),
                 [
                     $p::DASHBOARD_VIEW, $p::MEDIA_VIEW, $p::MEDIA_CREATE,
                     $p::QUOTES_VIEW, $p::QUOTES_UPDATE, $p::QUOTES_ASSIGN, $p::QUOTES_DOWNLOAD,
@@ -252,6 +258,7 @@ final class Roles
                 Permissions::forModule('company'),
                 Permissions::forModule('seo'),
                 Permissions::forModule('media'),
+                Permissions::forModule('site_text'),
                 [$p::CONTACT_VIEW, $p::DASHBOARD_VIEW],
             ),
 
@@ -349,6 +356,8 @@ final class Roles
              */
             self::CEO => [
                 $p::DASHBOARD_VIEW,
+                $p::COMPANY_DOCUMENTS_VIEW, $p::COMPANY_DOCUMENTS_CREATE, $p::COMPANY_DOCUMENTS_ISSUE, $p::COMPANY_DOCUMENTS_SEND,
+                $p::DOCUMENT_REGISTER_VIEW,
                 $p::EMPLOYEES_VIEW, $p::EMPLOYEES_VIEW_SALARY, $p::EMPLOYEES_VIEW_SENSITIVE,
                 $p::DEPARTMENTS_VIEW, $p::POSITIONS_VIEW,
                 $p::RECRUITMENT_VIEW, $p::RECRUITMENT_DECIDE,
@@ -432,6 +441,8 @@ final class Roles
                 [
                     $p::DASHBOARD_VIEW,
                     $p::DIVISIONS_VIEW,
+                    // Their own division's page: text, pictures and video.
+                    $p::DIVISIONS_UPDATE,
                     // Their own division's spending and billing, scoped by
                     // DivisionScope. They submit expenses; finance approves.
                     $p::EXPENSES_VIEW, $p::EXPENSES_CREATE,
@@ -485,6 +496,8 @@ final class Roles
                 Permissions::forModule('sliders'),
                 Permissions::forModule('seo'),
                 Permissions::forModule('media'),
+                Permissions::forModule('site_text'),
+                Permissions::forModule('company_documents'),
                 [$p::DASHBOARD_VIEW, $p::CONTACT_VIEW, $p::CONTACT_REPLY, $p::PROJECTS_VIEW],
             ),
 

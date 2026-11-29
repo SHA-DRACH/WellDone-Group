@@ -143,6 +143,32 @@ class DocumentReviewController extends Controller
         ]);
     }
 
+    /** An approved Word document with its QR code and Doc ID added. */
+    public function verifiedCopy(DocumentReview $review): Response
+    {
+        $this->authorize('view', $review);
+        $entry = $review->registeredDocument()->first();
+        abort_unless($entry?->isVerified() && $review->isWord(), 404);
+
+        $path = 'reviews/verified/'.$entry->doc_id.'.docx';
+
+        // Made once and kept, so every copy handed out is the same file and
+        // matches the fingerprint on the public check page.
+        if (! $entry->stamped_sha256 || ! Storage::disk('local')->exists($path)) {
+            try {
+                $bytes = \App\Support\Word\Letterhead::stamp((string) Storage::disk('local')->get($review->file_path),
+                    $entry->doc_id, $entry->verify_url, \App\Support\Qr::png($entry->verify_url));
+            } catch (\RuntimeException $e) {
+                return back()->with('error', $e->getMessage());
+            }
+
+            Storage::disk('local')->put($path, $bytes);
+            $entry->update(['stamped_sha256' => hash('sha256', $bytes)]);
+        }
+
+        return Storage::disk('local')->download($path, $entry->doc_id.'.docx');
+    }
+
     public function decide(Request $request, DocumentReview $review): RedirectResponse
     {
         $this->authorize('review', $review);
@@ -163,6 +189,9 @@ class DocumentReviewController extends Controller
             'reviewed_by' => $request->user()->id,
             'reviewed_at' => now(),
         ]);
+
+        $entry = $review->registeredDocument()->first() ?? $review->registerDocument();
+        $data['decision'] === 'approved' ? $entry?->markVerified($request->user()) : $entry?->markUnverified();
 
         activity('document-review')->performedOn($review)->causedBy($request->user())->event($data['decision'])
             ->log($review->status_label.': "'.$review->title.'"');

@@ -221,6 +221,46 @@ Leads & Enquiries, …) is a dropdown. The section holding the current page open
 by itself; the others remember whether you left them open or closed. A closed
 section with something waiting shows a red dot.
 
+## Sign-in security
+
+- **Two-step sign-in.** Staff must set up an authenticator app at their first
+  sign-in (registered clients may, under *Two-step sign-in*). Enforced on every
+  request by `EnsureTwoFactor`, so password, Google, reset-link and emailed-code
+  sign-ins all end there. Eight one-use recovery codes. Five wrong codes end the
+  attempt. An administrator resets it from **Administration → Users**; for a
+  locked-out Super Administrator run `php artisan two-step:reset email`.
+- **Idle sign-out.** After `SESSION_IDLE_MINUTES` (30) without activity,
+  decided on the server (`SignOutWhenIdle`). Typing or clicking counts as
+  working. There is no "remember me".
+- **System administrators.** The ICT division's head and ICT Managers may create
+  a Super Administrator under **System Control → System Administrators**. It asks
+  for their password and emails the CEO, the Managing Director and every Super
+  Administrator. They cannot edit or remove one.
+
+## Documents
+
+- **Document IDs.** Every uploaded document gets one (`WDG-2026-000001`) through
+  the `HasDocumentId` trait, with a SHA-256 fingerprint, in the **Document
+  Register**. Add the trait to any new model that stores a file. Run
+  `php artisan documents:register` once for files uploaded before this existed.
+- **Verification.** `/verify` checks a Document ID or its QR code. *Verified*
+  means issued by the company or approved in a document review; anything else
+  is *on file*. Private documents never show their title. A QR code can be
+  copied, so the page can also compare the file itself (on the visitor's device).
+- **Company documents.** Letters and notices on the letterhead, with watermark,
+  Document ID and QR code, as Word files: written in the panel, or uploaded
+  from the downloadable Word template. Draft → issue → print or email
+  (addresses, or all confirmed subscribers). Built by
+  `App\Support\Word\Letterhead`.
+
+## Editing the website
+
+- **Website Content → Website Text** changes headings, introductions, buttons
+  and menus. Wording in templates is `site_text('page.key', 'Original')`; adding
+  a call is all it takes for it to appear there.
+- Everything else (slides, divisions, team, projects, news, logo, brochure…) has
+  its own screen. A Division Manager edits their own division's page.
+
 ## Email
 
 Three mailers are available. Switch with `MAIL_MAILER` in `.env` — nothing

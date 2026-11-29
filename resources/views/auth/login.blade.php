@@ -3,11 +3,8 @@
 @section('title', 'Sign in')
 
 @section('content')
-    <h1 class="h4 mb-1">Sign in</h1>
-    <p class="text-muted small mb-4">
-        Clients, applicants and staff all sign in here — you are taken to the
-        right place automatically.
-    </p>
+    <h1 class="h4 mb-1">{{ site_text('auth-login.sign-in', 'Sign in') }}</h1>
+    <p class="text-muted small mb-4">{{ site_text('auth-login.clients-applicants-and-staff-all-sign-in-here', 'Clients, applicants and staff all sign in here — you are taken to the right place automatically.') }}</p>
 
     {{-- Carries the outcome of confirming an address, which happens on the way here. --}}
     @if(session('status'))
@@ -34,7 +31,7 @@
             <div class="d-flex justify-content-between align-items-center">
                 <label for="password" class="form-label mb-0">Password</label>
                 @if(Route::has('password.otp.request'))
-                    <a class="small" href="{{ route('password.otp.request') }}">Forgotten?</a>
+                    <a class="small" href="{{ route('password.otp.request') }}">{{ site_text('auth-login.forgotten', 'Forgotten?') }}</a>
                 @endif
             </div>
             <input id="password" type="password"
@@ -45,27 +42,17 @@
             @enderror
         </div>
 
-        <div class="form-check mb-4">
-            <input class="form-check-input" type="checkbox" name="remember" id="remember" @checked(old('remember'))>
-            <label class="form-check-label small" for="remember">Keep me signed in on this device</label>
-        </div>
-
         <button type="submit" class="btn btn-primary w-100 btn-lg">
-            <i class="fa-solid fa-right-to-bracket me-2"></i>Sign in
-        </button>
+            <i class="fa-solid fa-right-to-bracket me-2"></i>{{ site_text('auth-login.sign-in', 'Sign in') }}</button>
     </form>
 
     @include('auth.partials.google-button', ['label' => 'Sign in with Google'])
 
     @if(Route::has('register'))
         <div class="text-center mt-4">
-            <p class="text-muted small mb-2">
-                New here? Create a free account to request a quotation, apply for
-                vacancies and track everything you send us.
-            </p>
+            <p class="text-muted small mb-2">{{ site_text('auth-login.new-here-create-a-free-account-to-request-a-q', 'New here? Create a free account to request a quotation, apply for vacancies and track everything you send us.') }}</p>
             <a href="{{ route('register') }}" class="btn btn-outline-primary w-100">
-                <i class="fa-solid fa-user-plus me-2"></i>Create an account
-            </a>
+                <i class="fa-solid fa-user-plus me-2"></i>{{ site_text('auth-login.create-an-account', 'Create an account') }}</a>
         </div>
     @endif
 
@@ -79,8 +66,7 @@
     @if($hrEmail = \App\Support\Navigation::hrSignInAddress())
         <div class="text-center">
             <a href="#" class="small text-decoration-none" data-signin-as="{{ $hrEmail }}">
-                <i class="fa-solid fa-user-shield me-1"></i>Sign in as HR
-            </a>
+                <i class="fa-solid fa-user-shield me-1"></i>{{ site_text('auth-login.sign-in-as-hr', 'Sign in as HR') }}</a>
         </div>
 
         @push('scripts')
@@ -97,8 +83,5 @@
         @endpush
     @endif
 
-    <p class="text-muted text-center mb-0 mt-3" style="font-size:.78rem;">
-        Staff accounts are created by an administrator — contact your ICT manager
-        if you need access to the control panel.
-    </p>
+    <p class="text-muted text-center mb-0 mt-3" style="font-size:.78rem;">{{ site_text('auth-login.staff-accounts-are-created-by-an-administrato', 'Staff accounts are created by an administrator — contact your ICT manager if you need access to the control panel.') }}</p>
 @endsection

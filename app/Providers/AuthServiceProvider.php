@@ -129,6 +129,12 @@ class AuthServiceProvider extends ServiceProvider
          * Returning null for everyone else lets the normal policy and
          * permission checks proceed.
          */
+        // The ICT division's head and ICT managers may create Super
+        // Administrator accounts, on a page of their own. (Super
+        // administrators themselves pass through the hook below.)
+        Gate::define('create-system-administrators', fn (User $user) => $user->hasRole(\App\Support\Roles::ICT_MANAGER)
+            || ($user->hasRole(\App\Support\Roles::DIVISION_MANAGER) && $user->division?->slug === 'ict-services'));
+
         Gate::before(function (User $user, string $ability): ?bool {
             if (! $user->is_active) {
                 return false;

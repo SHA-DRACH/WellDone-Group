@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasMediaPaths;
+use App\Models\Concerns\HasTwoFactor;
 use App\Models\Concerns\ScopedToDivision;
 use App\Notifications\VerifyEmailWithCode;
 use App\Services\OtpService;
@@ -34,6 +35,7 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory;
     use HasMediaPaths;
     use HasRoles;
+    use HasTwoFactor;
     use LogsActivity;
     use Notifiable;
     use SoftDeletes;
@@ -60,6 +62,9 @@ class User extends Authenticatable implements MustVerifyEmail
             'is_active' => 'boolean',
             'last_login_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
+            'two_factor_secret' => 'encrypted',
+            'two_factor_recovery_codes' => 'encrypted:array',
+            'two_factor_last_step' => 'integer',
         ];
     }
 

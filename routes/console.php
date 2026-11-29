@@ -118,3 +118,44 @@ Artisan::command('staff:invite {email?* : Addresses to invite; omit for everyone
 
     $this->info($users->count().' invitation(s) queued.');
 })->purpose('Email staff a link to choose their password');
+
+/*
+ * Last resort for a locked-out Super Administrator: clears their two-step
+ * sign-in so they can set it up again. Needs access to the server.
+ *
+ *   php artisan two-step:reset someone@example.com
+ */
+Artisan::command('two-step:reset {email}', function (string $email) {
+    $user = User::query()->where('email', $email)->firstOrFail();
+    $user->clearTwoFactor();
+    activity('security')->performedOn($user)->event('two-factor-reset')->log('Reset two-step sign-in from the server');
+    $this->info('Two-step sign-in reset for '.$user->name.'.');
+})->purpose('Reset two-step sign-in for an account');
+
+/*
+ * Give every document uploaded before the register existed its Doc ID. Safe
+ * to run again: a document already registered is left alone.
+ */
+Artisan::command('documents:register', function () {
+    $count = 0;
+
+    foreach ([
+        App\Models\DocumentReview::class, App\Models\StaffMessage::class, App\Models\EmployeeDocument::class,
+        App\Models\EmployeeTraining::class, App\Models\Expense::class, App\Models\Download::class,
+        App\Models\Certificate::class, App\Models\JobApplication::class, App\Models\JobApplicationDocument::class,
+        App\Models\QuoteRequestFile::class, App\Models\Division::class,
+    ] as $model) {
+        $model::query()->whereDoesntHave('registeredDocument')->chunkById(100, function ($rows) use (&$count) {
+            foreach ($rows as $row) {
+                $entry = $row->registerDocument();
+                $count += $entry ? 1 : 0;
+
+                if ($entry && $row instanceof App\Models\DocumentReview && $row->status === 'approved') {
+                    $entry->markVerified($row->reviewer()->first());
+                }
+            }
+        });
+    }
+
+    $this->info($count.' document(s) given a Document ID.');
+})->purpose('Give existing documents a Document ID');

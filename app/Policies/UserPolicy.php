@@ -63,6 +63,12 @@ class UserPolicy extends ModulePolicy
             && ($model->id !== $user->id || ! DivisionScope::restricts($user));
     }
 
+    /** Never your own: that would turn a stolen password into the whole account. */
+    public function resetTwoFactor(User $user, User $model): bool
+    {
+        return $model->id !== $user->id && $this->update($user, $model);
+    }
+
     /** Anyone signed in may edit their own profile. */
     public function updateProfile(User $user, User $model): bool
     {
